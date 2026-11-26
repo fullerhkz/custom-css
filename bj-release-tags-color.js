@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         BJ — Destaque dos formatos
 // @namespace    bj-share
-// @version      1.9
+// @version      1.10
 // @description  Põe etiquetas coloridas em Dolby Atmos, Dolby Vision, HDR10+, 4K, 3D, Director's Cut, Com extras etc. na linha de formato dos torrents (tema BJ-Ember, §12).
 // @match        https://bj-share.info/*
 // @match        https://*.bj-share.info/*
 // @run-at       document-end
 // @grant        none
+// @updateURL    https://theme.bj-share.org/bj-release-tags-color.js
+// @downloadURL  https://theme.bj-share.org/bj-release-tags-color.js
 // ==/UserScript==
 
 (function () {

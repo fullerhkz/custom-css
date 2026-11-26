@@ -4247,9 +4247,9 @@ blockquote,
     --tag-audio-rgb: 128 172 214;  /* Dolby Atmos, TrueHD, DTS-HD, DTS:X */
     --tag-res-rgb: 238 100 92;     /* 4K, 2160p, UHD */
     --tag-lang-rgb: 192 152 204;  /* Dual Áudio, Dublado, Dublagem extra */
-    --tag-edit-rgb: 130 190 140;  /* Director's Cut, Extended Edition, IMAX, Uncut... */
+    --tag-edit-rgb: 72 196 204;   /* Director's Cut, Extended Edition, IMAX, Uncut... (turquesa; o verde é só do Free) */
     --tag-3d-rgb: 228 134 160;    /* 3D Full SBS, 3D Anáglifo... */
-    --tag-extra-rgb: 110 184 170;  /* Remux, Com extras, Ultrawide... */
+    --tag-extra-rgb: 172 180 196;  /* Remux, Com extras, Ultrawide... (cinza-azulado) */
 }
 
 /* "span.bj-tag" (e não só ".bj-tag") para vencer a regra ".torrent span", que joga todo span da linha para a direita. */
@@ -4351,8 +4351,8 @@ a.bj-tag-link:focus-visible {
  * Aqui eles ganham tons da mesma família, com a mesma luminância dos recursos. Vale só na listagem
  * de torrents (.group_info); o selo INTERNAL não é mexido. */
 :root {
-    --tag-fonte-rgb: 214 188 138;  /* Amazon, Netflix, Crunchyroll, iTunes... */
-    --tag-grupo-rgb: 230 114 106;  /* Legends, Marotinhos... (grupo de release) */
+    --tag-fonte-rgb: 204 188 158;  /* Amazon, Netflix, Crunchyroll, iTunes... (bege acinzentado, longe do dourado da imagem) */
+    --tag-grupo-rgb: 168 162 163;  /* Legends, Marotinhos... (grupo de release: cinza dos termos comuns, só em negrito; o vermelho fica para o 4K) */
     --tag-free-rgb: 98 200 134;    /* selo Free */
 }
 
@@ -4364,6 +4364,9 @@ a.bj-tag-link:focus-visible {
 .group_info .torrentinfo_release {
     color: rgb(var(--tag-fonte-rgb));
     font-weight: 600;
+    /* ".torrent span" joga todo span da linha para a direita; a fonte fica no lugar dela, entre as barras. */
+    float: none;
+    display: inline;
 }
 
 .group_info strong[style*="color:red" i] {

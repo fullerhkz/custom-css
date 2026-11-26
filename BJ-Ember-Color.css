@@ -4231,7 +4231,7 @@ blockquote,
  * §12  DESTAQUE DOS FORMATOS (Dolby Atmos, Dolby Vision, HDR10+, 4K, 3D, Director's Cut...)
  *
  * Na linha "[MKV / H.265 / WEB-DL / 4K / Dolby Atmos / ...]" dos torrents, cada termo importante
- * ganha só a cor do seu tipo (sem caixa e sem ícone, para combinar com o resto da linha). Os tipos são: imagem (Dolby Vision, HDR, 10-bit), áudio, resolução, idioma, edição, 3D e extras, cada um com tons próprios. Quem separa os termos é o script bj-release-tags.js, que coloca
+ * ganha só a cor do seu tipo (sem caixa e sem ícone, para combinar com o resto da linha). Os tipos são: imagem (Dolby Vision, HDR, 10-bit), áudio, resolução, idioma, edição, 3D e extras: uma matiz por família e, dentro dela, tons mais fortes ou mais apagados. Quem separa os termos é o script bj-release-tags-color.js, que coloca
  * <span class="bj-tag bj-tag--tipo"> em volta de cada um (só CSS não consegue pintar um pedaço de
  * texto solto). Sem o script nada muda. O tamanho da letra continua o da linha.
  *
@@ -4243,22 +4243,31 @@ blockquote,
  * ==================================================================== */
 
 :root {
-    --tag-dv-rgb: 236 182 72;  /* Dolby Vision, DV */
-    --tag-hdr-rgb: 242 148 82; /* HDR10+, HDR10, HDR, HLG (mais laranja) */
-    --tag-depth-rgb: 218 200 112;/* 10-bit, SDR (mais claro e esverdeado) */
-    --tag-atmos-rgb: 118 178 226;/* Dolby Atmos, DTS:X (azul vivo) */
-    --tag-lossless-rgb: 142 166 236;/* TrueHD, DTS-HD, FLAC (azul-violeta) */
-    --tag-audio-rgb: 148 190 206;/* DD+, DDP, AC3, DTS, AAC, 5.1 (azul-acinzentado) */
-    --tag-res-rgb: 238 100 92; /* 4K, 8K, UHD */
-    --tag-restaur-rgb: 232 142 128;/* Restauração/Remasterização 4K (salmão) */
-    --tag-lang-rgb: 196 152 204;/* Dual Áudio (malva) */
-    --tag-dub-rgb: 172 148 226;/* Dublado, Nacional, Dublagem extra (violeta) */
-    --tag-leg-rgb: 212 168 236; /* Legendado (lilás-rosado) */
-    --tag-edit-rgb: 130 190 140;/* Director's Cut, Extended, Uncut, Unrated (verde-sálvia) */
-    --tag-tela-rgb: 176 202 120;/* IMAX, Open Matte, Ultrawide (verde-limão suave) */
-    --tag-3d-rgb: 228 134 160; /* 3D Full SBS, 3D Anáglifo... */
-    --tag-remux-rgb: 100 186 168;/* Remux (verde-água) */
-    --tag-extra-rgb: 126 202 208;/* Com extras, Somente extras, Comentários (ciano suave) */
+    /* Uma matiz por família; dentro dela, o tom mais forte é o recurso mais "premium" e os demais
+     * ficam mais claros/apagados. De longe se lê a família, de perto o recurso. O verde é só do Free. */
+    /* Imagem — dourado */
+    --tag-dv-rgb: 244 192 64;       /* Dolby Vision, DV (forte) */
+    --tag-hdr-rgb: 236 208 132;     /* HDR10+, HDR10, HDR, HLG (claro) */
+    --tag-depth-rgb: 190 172 118;   /* 10-bit, SDR (apagado) */
+    /* Áudio — azul */
+    --tag-atmos-rgb: 104 172 240;   /* Dolby Atmos, DTS:X (forte) */
+    --tag-lossless-rgb: 156 196 236;/* TrueHD, DTS-HD, FLAC (claro) */
+    --tag-audio-rgb: 124 156 190;   /* DD+, DDP, AC3, DTS, AAC, 5.1 (apagado) */
+    /* Resolução — coral */
+    --tag-res-rgb: 240 96 88;       /* 4K, 8K, UHD (forte) */
+    --tag-restaur-rgb: 238 150 142; /* Restauração/Remasterização 4K (claro) */
+    /* Idioma — violeta */
+    --tag-lang-rgb: 186 140 244;    /* Dual Áudio (forte) */
+    --tag-dub-rgb: 210 188 246;     /* Dublado, Nacional, Dublagem extra (claro) */
+    --tag-leg-rgb: 160 146 192;     /* Legendado (apagado) */
+    /* Edição — turquesa */
+    --tag-edit-rgb: 72 196 204;     /* Director's Cut, Extended, Uncut, Unrated (forte) */
+    --tag-tela-rgb: 150 212 218;    /* IMAX, Open Matte, Ultrawide (claro) */
+    /* 3D — rosa */
+    --tag-3d-rgb: 232 130 172;      /* 3D Full SBS, 3D Anáglifo... */
+    /* Remux e extras — neutro claro (sem matiz, para não brigar com as famílias acima) */
+    --tag-remux-rgb: 232 234 240;   /* Remux (quase branco) */
+    --tag-extra-rgb: 172 180 196;   /* Com extras, Somente extras, Comentários (cinza-azulado) */
 }
 
 /* "span.bj-tag" (e não só ".bj-tag") para vencer a regra ".torrent span", que joga todo span da linha para a direita. */
@@ -4390,8 +4399,8 @@ a.bj-tag-link:focus-visible {
  * Aqui eles ganham tons da mesma família, com a mesma luminância dos recursos. Vale só na listagem
  * de torrents (.group_info); o selo INTERNAL não é mexido. */
 :root {
-    --tag-fonte-rgb: 214 188 138;  /* Amazon, Netflix, Crunchyroll, iTunes... */
-    --tag-grupo-rgb: 214 134 126;  /* Legends, Marotinhos... (grupo de release; mais fosco que o 4K) */
+    --tag-fonte-rgb: 204 188 158;  /* Amazon, Netflix, Crunchyroll, iTunes... (bege acinzentado, longe do dourado da imagem) */
+    --tag-grupo-rgb: 168 162 163;  /* Legends, Marotinhos... (grupo de release: cinza dos termos comuns, só em negrito; o vermelho fica para o 4K) */
     --tag-free-rgb: 98 200 134;    /* selo Free */
 }
 
@@ -4403,6 +4412,9 @@ a.bj-tag-link:focus-visible {
 .group_info .torrentinfo_release {
     color: rgb(var(--tag-fonte-rgb));
     font-weight: 600;
+    /* ".torrent span" joga todo span da linha para a direita; a fonte fica no lugar dela, entre as barras. */
+    float: none;
+    display: inline;
 }
 
 .group_info strong[style*="color:red" i] {
