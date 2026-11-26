@@ -6,13 +6,15 @@ Os arquivos disponíveis aqui são folhas de estilo organizadas para facilitar c
 
 ## Versão 2.2 (24/09/2026) — Barras de Realce Temáticas, Marcações e Profundidade Visual
 
-A **raiz da `main` contém a versão atual dos dez temas ativos**, servida diretamente via GitHub Pages em `https://theme.bj-share.org/<arquivo.css>`. Por exemplo: [BJ-Midnight.css](https://theme.bj-share.org/BJ-Midnight.css) ou [BJ-NewBlack.css](https://theme.bj-share.org/BJ-NewBlack.css). Cada folha CSS é totalmente independente, sem dependência de `@import` ou arquivos auxiliares.
+A **raiz da `main` contém a versão atual dos onze temas ativos**, servida diretamente via GitHub Pages em `https://theme.bj-share.org/<arquivo.css>`. Por exemplo: [BJ-Midnight.css](https://theme.bj-share.org/BJ-Midnight.css) ou [BJ-NewBlack.css](https://theme.bj-share.org/BJ-NewBlack.css). Cada folha CSS é totalmente independente, sem dependência de `@import` ou arquivos auxiliares.
 
 Nesta versão:
 - **Barras e Marcações Assinatura:** Adicionadas barras verticais de destaque (`box-shadow: inset 3px 0 0 ...`) em cabeçalhos de caixas (`.head`), alertas (`.alertbar`), citações (`blockquote`) e no hover de torrents (`tr.torrent:hover > td:first-child`), personalizadas para a paleta e estilo de cada tema.
 - **Botões e Profundidade:** Efeitos modernos de lift e press com degradê e bordas temáticas em botões e controles.
 - **Restauração do DarkBlue:** Tema `BJ-DarkBlue.css` reimplementado e ativo na raiz com suporte completo a Pages.
 - **Estatísticas e Conforto:** Scrollbars temáticas customizadas, cores de seleção personalizadas e foco de acessibilidade (`:focus-visible`).
+
+- **Novo tema BJ-Neon (v3.0):** grafite escuro com acentos vermelho e dourado e letreiro de neon em CSS no logo (interruptor `--letreiro` em §LOGO para voltar ao banner). Estrutura própria, documentada por seções (§0–§12) no cabeçalho do arquivo; não é gerado pelos scripts de build.
 
 | Tema | Arquivo na Raiz (`main`) | URL GitHub Pages |
 | --- | --- | --- |
@@ -23,6 +25,7 @@ Nesta versão:
 | Darkness | [BJ-Darkness.css](BJ-Darkness.css) | `https://theme.bj-share.org/BJ-Darkness.css` |
 | Grey | [BJ-Grey.css](BJ-Grey.css) | `https://theme.bj-share.org/BJ-Grey.css` |
 | Midnight | [BJ-Midnight.css](BJ-Midnight.css) | `https://theme.bj-share.org/BJ-Midnight.css` |
+| Neon | [BJ-Neon.css](BJ-Neon.css) | `https://theme.bj-share.org/BJ-Neon.css` |
 | NewBlack | [BJ-NewBlack.css](BJ-NewBlack.css) | `https://theme.bj-share.org/BJ-NewBlack.css` |
 | Pink | [BJ-Pink.css](BJ-Pink.css) | `https://theme.bj-share.org/BJ-Pink.css` |
 | Red | [BJ-Red.css](BJ-Red.css) | `https://theme.bj-share.org/BJ-Red.css` |
