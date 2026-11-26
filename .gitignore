@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 validation/screenshots/
 .local-backups/
+bj-release-tags*.js

@@ -7,8 +7,6 @@ https://theme.bj-share.org/BJ-Grey.css
 https://theme.bj-share.org/BJ-Midnight.css
 https://theme.bj-share.org/BJ-Ember.css
 https://theme.bj-share.org/BJ-Ember-Color.css
-https://theme.bj-share.org/bj-release-tags.js
-https://theme.bj-share.org/bj-release-tags-color.js
 https://theme.bj-share.org/BJ-NewBlack.css
 https://theme.bj-share.org/BJ-Pink.css
 https://theme.bj-share.org/BJ-Red.css

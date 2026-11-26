@@ -15,9 +15,9 @@ Nesta versão:
 - **Estatísticas e Conforto:** Scrollbars temáticas customizadas, cores de seleção personalizadas e foco de acessibilidade (`:focus-visible`).
 
 - **Novo tema BJ-Ember (v3.0, nome provisório):** grafite escuro com acentos vermelho e dourado e letreiro de neon em CSS no logo (interruptor `--letreiro` em §LOGO para voltar ao banner). Estrutura própria, documentada por seções (§0–§12) no cabeçalho do arquivo; não é gerado pelos scripts de build.
-- **Destaque dos formatos (§12 do Ember):** o userscript colore os termos da linha `[MKV / H.265 / 4K / Dolby Atmos / ...]` e os transforma em links para a busca filtrada. Há duas variantes, que devem ser usadas em par:
-  - `BJ-Ember.css` + [bj-release-tags.js](bj-release-tags.js) (`https://theme.bj-share.org/bj-release-tags.js`): 7 cores, uma por tipo (imagem, áudio, resolução, idioma, edição, 3D, extras).
-  - `BJ-Ember-Color.css` + [bj-release-tags-color.js](bj-release-tags-color.js) (`https://theme.bj-share.org/bj-release-tags-color.js`): 16 tons em famílias (imagem dourada, áudio azul, resolução coral, idioma violeta, edição turquesa, 3D rosa, Remux/extras neutros); dentro de cada família o recurso mais forte tem o tom mais intenso. O verde fica só para o selo Free e o grupo de release é neutro. Os scripts têm `@updateURL`, então o Tampermonkey atualiza sozinho. O CSS colorido também funciona com o script simples; o contrário deixa os tipos novos sem cor.
+- **Destaque dos formatos (§12 do Ember):** um userscript local (não publicado aqui) colore os termos da linha `[MKV / H.265 / 4K / Dolby Atmos / ...]` e os transforma em links para a busca filtrada. Há duas variantes, que devem ser usadas em par:
+  - `BJ-Ember.css` + `bj-release-tags.js` (userscript local, não publicado): 7 cores, uma por tipo (imagem, áudio, resolução, idioma, edição, 3D, extras).
+  - `BJ-Ember-Color.css` + `bj-release-tags-color.js` (userscript local, não publicado): 16 tons em famílias (imagem dourada, áudio azul, resolução coral, idioma violeta, edição turquesa, 3D rosa, Remux/extras neutros); dentro de cada família o recurso mais forte tem o tom mais intenso. O verde fica só para o selo Free e o grupo de release é neutro. O CSS colorido também funciona com o script simples; o contrário deixa os tipos novos sem cor.
 
 | Tema | Arquivo na Raiz (`main`) | URL GitHub Pages |
 | --- | --- | --- |
