@@ -1,5 +1,5 @@
 /* ====================================================================
- * BJ-Share Custom CSS — Tema: BJ-Neon · v3.0
+ * BJ-Share Custom CSS — Tema: BJ-Ember · v3.0
  *
  * COMO NAVEGAR: use a busca (Ctrl+F) com o código da seção, ex.: "§3.9".
  * Cada seção e subseção tem um título com o seu código.
@@ -4231,7 +4231,7 @@ blockquote,
  * §12  DESTAQUE DOS FORMATOS (Dolby Atmos, Dolby Vision, HDR10+, 4K, 3D, Director's Cut...)
  *
  * Na linha "[MKV / H.265 / WEB-DL / 4K / Dolby Atmos / ...]" dos torrents, cada termo importante
- * ganha só a cor do seu tipo (sem caixa e sem ícone, para combinar com o resto da linha). Os tipos são: imagem (HDR), áudio, resolução, idioma, edição, 3D e extras. Quem separa os termos é o script bj-release-tags.js, que coloca
+ * ganha só a cor do seu tipo (sem caixa e sem ícone, para combinar com o resto da linha). Os tipos são: imagem (Dolby Vision, HDR, 10-bit), áudio, resolução, idioma, edição, 3D e extras, cada um com tons próprios. Quem separa os termos é o script bj-release-tags.js, que coloca
  * <span class="bj-tag bj-tag--tipo"> em volta de cada um (só CSS não consegue pintar um pedaço de
  * texto solto). Sem o script nada muda. O tamanho da letra continua o da linha.
  *
@@ -4243,13 +4243,22 @@ blockquote,
  * ==================================================================== */
 
 :root {
-    --tag-hdr-rgb: 232 178 76;    /* Dolby Vision, HDR10+, HDR */
-    --tag-audio-rgb: 128 172 214;  /* Dolby Atmos, TrueHD, DTS-HD, DTS:X */
-    --tag-res-rgb: 238 100 92;     /* 4K, 2160p, UHD */
-    --tag-lang-rgb: 192 152 204;  /* Dual Áudio, Dublado, Dublagem extra */
-    --tag-edit-rgb: 130 190 140;  /* Director's Cut, Extended Edition, IMAX, Uncut... */
-    --tag-3d-rgb: 228 134 160;    /* 3D Full SBS, 3D Anáglifo... */
-    --tag-extra-rgb: 110 184 170;  /* Remux, Com extras, Ultrawide... */
+    --tag-dv-rgb: 236 182 72;  /* Dolby Vision, DV */
+    --tag-hdr-rgb: 242 148 82; /* HDR10+, HDR10, HDR, HLG (mais laranja) */
+    --tag-depth-rgb: 218 200 112;/* 10-bit, SDR (mais claro e esverdeado) */
+    --tag-atmos-rgb: 118 178 226;/* Dolby Atmos, DTS:X (azul vivo) */
+    --tag-lossless-rgb: 142 166 236;/* TrueHD, DTS-HD, FLAC (azul-violeta) */
+    --tag-audio-rgb: 148 190 206;/* DD+, DDP, AC3, DTS, AAC, 5.1 (azul-acinzentado) */
+    --tag-res-rgb: 238 100 92; /* 4K, 8K, UHD */
+    --tag-restaur-rgb: 232 142 128;/* Restauração/Remasterização 4K (salmão) */
+    --tag-lang-rgb: 196 152 204;/* Dual Áudio (malva) */
+    --tag-dub-rgb: 172 148 226;/* Dublado, Nacional, Dublagem extra (violeta) */
+    --tag-leg-rgb: 212 168 236; /* Legendado (lilás-rosado) */
+    --tag-edit-rgb: 130 190 140;/* Director's Cut, Extended, Uncut, Unrated (verde-sálvia) */
+    --tag-tela-rgb: 176 202 120;/* IMAX, Open Matte, Ultrawide (verde-limão suave) */
+    --tag-3d-rgb: 228 134 160; /* 3D Full SBS, 3D Anáglifo... */
+    --tag-remux-rgb: 100 186 168;/* Remux (verde-água) */
+    --tag-extra-rgb: 126 202 208;/* Com extras, Somente extras, Comentários (ciano suave) */
 }
 
 /* "span.bj-tag" (e não só ".bj-tag") para vencer a regra ".torrent span", que joga todo span da linha para a direita. */
@@ -4263,19 +4272,29 @@ span.bj-tag {
     border-radius: 3px;
 }
 
-/* Cada tipo ganha a sua cor. */
-.bj-tag--hdr,
-.bj-tag--audio,
-.bj-tag--res,
-.bj-tag--lang,
-.bj-tag--edit,
-.bj-tag--3d,
-.bj-tag--extra {
+/* Cada tipo ganha a sua cor (os comuns, bj-tag--base, têm regra própria abaixo). */
+span.bj-tag:not(.bj-tag--base) {
     color: rgb(var(--tag-rgb));
+}
+
+.bj-tag--dv {
+    --tag-rgb: var(--tag-dv-rgb);
 }
 
 .bj-tag--hdr {
     --tag-rgb: var(--tag-hdr-rgb);
+}
+
+.bj-tag--depth {
+    --tag-rgb: var(--tag-depth-rgb);
+}
+
+.bj-tag--atmos {
+    --tag-rgb: var(--tag-atmos-rgb);
+}
+
+.bj-tag--lossless {
+    --tag-rgb: var(--tag-lossless-rgb);
 }
 
 .bj-tag--audio {
@@ -4286,16 +4305,36 @@ span.bj-tag {
     --tag-rgb: var(--tag-res-rgb);
 }
 
+.bj-tag--restaur {
+    --tag-rgb: var(--tag-restaur-rgb);
+}
+
 .bj-tag--lang {
     --tag-rgb: var(--tag-lang-rgb);
+}
+
+.bj-tag--dub {
+    --tag-rgb: var(--tag-dub-rgb);
+}
+
+.bj-tag--leg {
+    --tag-rgb: var(--tag-leg-rgb);
 }
 
 .bj-tag--edit {
     --tag-rgb: var(--tag-edit-rgb);
 }
 
+.bj-tag--tela {
+    --tag-rgb: var(--tag-tela-rgb);
+}
+
 .bj-tag--3d {
     --tag-rgb: var(--tag-3d-rgb);
+}
+
+.bj-tag--remux {
+    --tag-rgb: var(--tag-remux-rgb);
 }
 
 .bj-tag--extra {
@@ -4323,6 +4362,19 @@ a.bj-tag-link {
     cursor: pointer;
 }
 
+/* Termos comuns (MKV, Full HD, WEB-DL...) também são clicáveis: ao passar o mouse ganham um destaque claro e neutro. */
+span.bj-tag--base {
+    --tag-rgb: 205 208 215;
+}
+
+/* Selo Free clicável (o script põe o <a> em volta do selo). */
+a.bj-tag-link:hover > strong.torrent_label.free,
+a.bj-tag-link:focus-visible > strong.torrent_label.free {
+    background: rgb(var(--tag-free-rgb) / .18);
+    box-shadow: 0 0 0 2px rgb(var(--tag-free-rgb) / .18);
+    border-radius: 3px;
+}
+
 a.bj-tag-link:hover > span.bj-tag,
 a.bj-tag-link:focus-visible > span.bj-tag {
     background: rgb(var(--tag-rgb) / .18);
@@ -4339,7 +4391,7 @@ a.bj-tag-link:focus-visible {
  * de torrents (.group_info); o selo INTERNAL não é mexido. */
 :root {
     --tag-fonte-rgb: 214 188 138;  /* Amazon, Netflix, Crunchyroll, iTunes... */
-    --tag-grupo-rgb: 230 114 106;  /* Legends, Marotinhos... (grupo de release) */
+    --tag-grupo-rgb: 214 134 126;  /* Legends, Marotinhos... (grupo de release; mais fosco que o 4K) */
     --tag-free-rgb: 98 200 134;    /* selo Free */
 }
 
@@ -4363,9 +4415,10 @@ a.bj-tag-link:focus-visible {
     font-weight: 600;
 }
 
-/* Barras da linha: o script (v1.5) marca cada " / " com <span class="bj-sep">; aqui a barra vira um ponto discreto.
- * O texto continua "/" (copiar e colar não muda). Para voltar às barras, apague as 2 regras ".bj-sep" abaixo
- * (e deixe só "float: none; display: inline"). Sem o script nada muda. */
+/* Barras da linha: o script (v1.5) marca cada " / " com <span class="bj-sep">. O site põe "float: right" em todo
+ * span da linha, então a regra abaixo mantém a barra no lugar; depois ela vira uma divisória fina.
+ * Sem o script (v1.5) as barras "/" continuam normais. Para voltar às barras com o script, apague as regras
+ * "position", "color" e "::before" de span.bj-sep. */
 span.bj-sep {
     float: none;
     display: inline;
@@ -4374,13 +4427,23 @@ span.bj-sep {
 }
 
 span.bj-sep::before {
-    content: "\00b7";
+    content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    text-align: center;
-    color: var(--text-faint);
-    font-weight: 700;
+    left: 45%;
+    top: .25em;
+    bottom: .15em;
+    width: 1px;
+    background: rgb(255 255 255 / .18);
+}
+
+/* Versalete: termos da linha de formato em maiúsculas pequenas e com letras espaçadas (visual de rótulo). */
+.group_info span.bj-tag,
+.group_info .torrentinfo_release,
+.group_info strong[style*="color:red" i],
+.group_info strong.torrent_label.free {
+    text-transform: uppercase;
+    font-size: .8em;
+    letter-spacing: .07em;
 }
 
 /* ---- Respiro da linha e dos gêneros ---------------------------------------------------------------------

@@ -6,7 +6,7 @@ Os arquivos disponíveis aqui são folhas de estilo organizadas para facilitar c
 
 ## Versão 2.2 (24/09/2026) — Barras de Realce Temáticas, Marcações e Profundidade Visual
 
-A **raiz da `main` contém a versão atual dos onze temas ativos**, servida diretamente via GitHub Pages em `https://theme.bj-share.org/<arquivo.css>`. Por exemplo: [BJ-Midnight.css](https://theme.bj-share.org/BJ-Midnight.css) ou [BJ-NewBlack.css](https://theme.bj-share.org/BJ-NewBlack.css). Cada folha CSS é totalmente independente, sem dependência de `@import` ou arquivos auxiliares.
+A **raiz da `main` contém a versão atual dos temas ativos**, servida diretamente via GitHub Pages em `https://theme.bj-share.org/<arquivo.css>`. Por exemplo: [BJ-Midnight.css](https://theme.bj-share.org/BJ-Midnight.css) ou [BJ-NewBlack.css](https://theme.bj-share.org/BJ-NewBlack.css). Cada folha CSS é totalmente independente, sem dependência de `@import` ou arquivos auxiliares.
 
 Nesta versão:
 - **Barras e Marcações Assinatura:** Adicionadas barras verticais de destaque (`box-shadow: inset 3px 0 0 ...`) em cabeçalhos de caixas (`.head`), alertas (`.alertbar`), citações (`blockquote`) e no hover de torrents (`tr.torrent:hover > td:first-child`), personalizadas para a paleta e estilo de cada tema.
@@ -14,7 +14,10 @@ Nesta versão:
 - **Restauração do DarkBlue:** Tema `BJ-DarkBlue.css` reimplementado e ativo na raiz com suporte completo a Pages.
 - **Estatísticas e Conforto:** Scrollbars temáticas customizadas, cores de seleção personalizadas e foco de acessibilidade (`:focus-visible`).
 
-- **Novo tema BJ-Neon (v3.0):** grafite escuro com acentos vermelho e dourado e letreiro de neon em CSS no logo (interruptor `--letreiro` em §LOGO para voltar ao banner). Estrutura própria, documentada por seções (§0–§12) no cabeçalho do arquivo; não é gerado pelos scripts de build.
+- **Novo tema BJ-Ember (v3.0, nome provisório):** grafite escuro com acentos vermelho e dourado e letreiro de neon em CSS no logo (interruptor `--letreiro` em §LOGO para voltar ao banner). Estrutura própria, documentada por seções (§0–§12) no cabeçalho do arquivo; não é gerado pelos scripts de build.
+- **Destaque dos formatos (§12 do Ember):** o userscript colore os termos da linha `[MKV / H.265 / 4K / Dolby Atmos / ...]` e os transforma em links para a busca filtrada. Há duas variantes, que devem ser usadas em par:
+  - `BJ-Ember.css` + [bj-release-tags.js](bj-release-tags.js) (`https://theme.bj-share.org/bj-release-tags.js`): 7 cores, uma por tipo (imagem, áudio, resolução, idioma, edição, 3D, extras).
+  - `BJ-Ember-Color.css` + [bj-release-tags-color.js](bj-release-tags-color.js) (`https://theme.bj-share.org/bj-release-tags-color.js`): 16 tons, separando Dolby Vision/HDR/10-bit, Atmos/sem perdas/demais áudios, Dublado/Legendado, Remux/extras etc. O CSS colorido também funciona com o script simples; o contrário deixa os tipos novos sem cor.
 
 | Tema | Arquivo na Raiz (`main`) | URL GitHub Pages |
 | --- | --- | --- |
@@ -25,7 +28,8 @@ Nesta versão:
 | Darkness | [BJ-Darkness.css](BJ-Darkness.css) | `https://theme.bj-share.org/BJ-Darkness.css` |
 | Grey | [BJ-Grey.css](BJ-Grey.css) | `https://theme.bj-share.org/BJ-Grey.css` |
 | Midnight | [BJ-Midnight.css](BJ-Midnight.css) | `https://theme.bj-share.org/BJ-Midnight.css` |
-| Neon | [BJ-Neon.css](BJ-Neon.css) | `https://theme.bj-share.org/BJ-Neon.css` |
+| Ember | [BJ-Ember.css](BJ-Ember.css) | `https://theme.bj-share.org/BJ-Ember.css` |
+| Ember (tags em mais cores) | [BJ-Ember-Color.css](BJ-Ember-Color.css) | `https://theme.bj-share.org/BJ-Ember-Color.css` |
 | NewBlack | [BJ-NewBlack.css](BJ-NewBlack.css) | `https://theme.bj-share.org/BJ-NewBlack.css` |
 | Pink | [BJ-Pink.css](BJ-Pink.css) | `https://theme.bj-share.org/BJ-Pink.css` |
 | Red | [BJ-Red.css](BJ-Red.css) | `https://theme.bj-share.org/BJ-Red.css` |
