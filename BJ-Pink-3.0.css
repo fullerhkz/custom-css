@@ -1,0 +1,3904 @@
+/* ====================================================================
+ * BJ-Share Custom CSS — Tema: BJ-Pink · v3.0
+ *
+ * COMO NAVEGAR: use a busca (Ctrl+F) com o código da seção, ex.: "§3.9".
+ * Cada seção e subseção tem um título com o seu código.
+ *
+ * ONDE MEXER
+ *   Cores do tema             §0, §2
+ *   Altura do cabeçalho       §LOGO (--header-h)
+ *   Logo / letreiro de neon   §LOGO, §2.5, §10.1
+ *   Menu principal            §2.6, §3.9
+ *   Menu fixo (rolagem)       §4
+ *   Destaque dos formatos     §12
+ *   Barra de usuário          §2.7, §3.10
+ *   Busca e alertas           §2.8, §3.11
+ *   Formulários e botões      §2.3, §2.14, §3.4
+ *   Tabelas                   §2.10, §3.14
+ *   Torrents                  §2.11, §3.15
+ *   Fórum e posts             §3.17, §10.2, §10.3
+ *   Caixa de conexões         §9
+ *   Celular / telas grandes   §5, §6
+ *
+ *
+ * ÍNDICE
+ *   §LOGO  Interruptor do logo (letreiro de neon ou banner)
+ *   §0     VARIÁVEIS DE COR (:root)
+ *   §1     DEFAULTS AUXILIARES (COMPONENTES MODERNOS)
+ *   §12    DESTAQUE DOS FORMATOS (fica no começo do arquivo)
+ *   §2     PALETA DE CORES E APARÊNCIA ESPECÍFICA DO TEMA
+ *       §2.1   Fundo Geral, Tipografia Base e Listas
+ *       §2.2   Links, Estados de Hover e Artistas Similares
+ *       §2.3   Formulários, Campos de Entrada e Barra BBCode
+ *       §2.4   Imagens, Badges de Status e Indicadores de Ratio
+ *       §2.5   Cabeçalho, Logotipo e Rodapé
+ *       §2.6   Menu Principal e Menus Dropdown
+ *       §2.7   Barra de Informações do Usuário e Estatísticas
+ *       §2.8   Barras de Pesquisa e Notificações de Alerta
+ *       §2.9   Estrutura de Conteúdo, Caixas e Painéis
+ *       §2.10  Tabelas, Cabeçalhos e Linhas Alternadas
+ *       §2.11  Listagem de Torrents, Detalhes e Tópicos
+ *       §2.12  Citações (Blockquote), Mídia, Enquetes e Fórum
+ *       §2.13  Chat e Mensagens Rápidas (Shoutbox)
+ *       §2.14  Botões, Controles e Menus de Seleção
+ *       §2.15  Atalhos Fixos de Navegação (#irtopo, #irfinal)
+ *       §2.16  Tooltips Informativos e Caixas Flutuantes
+ *       §2.17  Sliders e Carrossel de Destaques (BJQS)
+ *       §2.18  Badges Internos, Modais, Diálogos e Avisos
+ *   §3     ESTRUTURA GLOBAL E LAYOUT RESPONSIVO (BASE COMUM)
+ *       §3.1   Reset Global de Box Model e Fundo Base
+ *       §3.2   Tipografia e Elementos Básicos
+ *       §3.4   Formulários, Campos e Mídia Básica
+ *       §3.5   Chat, Formulários e Controles
+ *       §3.8   Estrutura Principal da Página
+ *       §3.9   Menu Principal e Dropdowns
+ *       §3.10  Barra de Usuário e Estatísticas (#userinfo)
+ *       §3.11  Busca, Alertas e Seletores (#searchbars, #alerts)
+ *       §3.12  Utilitários de Visibilidade e Alinhamento
+ *       §3.13  Containers, Caixas, Sidebar e Imagens
+ *       §3.14  Tabelas, Cabeçalhos e Mensagens
+ *       §3.15  Listagem e Filtros de Torrents
+ *       §3.16  Citações e Mídia Embutida
+ *       §3.17  Fórum, Leitura e Estados de Tópicos
+ *       §3.18  Permissões, Enquetes e Overlays
+ *       §3.19  Selects, Multiselect e Dropdowns
+ *       §3.20  Atalhos Fixos de Navegação (#irtopo, #irfinal)
+ *       §3.21  Tooltips BJinfoBox e Data-Tooltip
+ *       §3.23  Slider BJQS e Carrossel
+ *       §3.26  Animações nos Botões (Lift + Press e Botões Destrutivos)
+ *       §3.27  Acessibilidade: Respeita Redução de Movimento
+ *       §3.28  Alertas e Ajustes Finais
+ *   §4     CONTROLE DO MENU FIXO (STICKY NAVIGATION)
+ *   §5     MEDIA QUERIES E RESPONSIVIDADE (MOBILE / TABLET / 4K)
+ *   §6     AJUSTES FINAIS DE LAYOUT E COMPATIBILIDADE MOBILE
+ *   §7     PERSONALIZAÇÕES E OVERRIDES DO TEMA (APLICADOS POR ÚLTIMO)
+ *       §7.1   Legibilidade e Contraste (correções da v2.2)
+ *       §7.2   Imagens de Destaque: Zoom e Glow no Hover
+ *   §8     TABELAS DA AJUDA E DAS REGRAS (SOMENTE AS TABELAS DE ÍNDICE)
+ *   §9     CAIXA DE CONEXÕES
+ *   §10    ASSINATURA E ACABAMENTO DO TEMA (APLICADOS POR ÚLTIMO)
+ *       §10.1  Letreiro de neon (logo)
+ *       §10.2  Post do fórum: barra de ações minimalista
+ *       §10.3  Post do fórum: espaço, destaque e leitura
+ *   §11    MODERNIZAÇÃO (FORMULÁRIOS, ROLAGEM, TIPOGRAFIA, NAVEGAÇÃO, SISTEMA)
+ *       §11.1  Formulários: campo inválido e cor dos controles
+ *       §11.2  Rolagem: listas internas e âncoras
+ *       §11.3  Tipografia: renderização, números e quebra de linha
+ *       §11.4  Navegação: transição suave entre páginas
+ *       §11.5  Sistema: transparência reduzida e impressão
+ *       §11.6  Legibilidade: cores fixas dos avisos do site
+ *       §11.7  Toque e teclado
+ * ==================================================================== */
+
+/* ====================================================================
+ * §LOGO  INTERRUPTOR DO LOGO — letreiro de neon ou banner com imagem
+ *   --letreiro: 1;   letreiro de neon em CSS (padrão)
+ *   --letreiro: 0;   banner com imagem (a imagem de --banner)
+ *   --neon-pisca: running;   o neon "respira" bem de leve (padrão)
+ *   --neon-pisca: paused;    neon parado, sempre no brilho máximo
+ * Só esses valores mudam; o resto se ajusta sozinho (fundo do cabeçalho, tamanho do
+ * letreiro, espaçamento). Para usar outra imagem, troque o endereço em --banner.
+ * Ela é baixada mesmo com o letreiro ligado (o navegador guarda em cache); se isso
+ * incomodar, deixe --banner: none; enquanto estiver no modo letreiro.
+ * ==================================================================== */
+
+:root {
+    --letreiro: 1;
+    --neon-pisca: running;
+
+    /* banners que o tema usou (troque a linha abaixo por qualquer um deles):
+     * Padrão         https://i.bj-share.info/377b49304ea8de5efec0ffe3801e9aba.gif
+     * Halloween      https://i.bj-share.info/efe4d0ec9deeb01f29130dda08ee193a.png
+     * Natal          https://i.bj-share.info/a14d97889e5dcd041d85d9e7740db4a8.gif
+     * Ano Novo       https://i.bj-share.info/fef33ee5907143df69ff23e253c2cc7b.png */
+    --banner: url("https://i.bj-share.info/efe4d0ec9deeb01f29130dda08ee193a.png");
+
+    /* Medidas do layout: o menu e a busca se posicionam a partir de --header-h;
+     * --content-w é a largura máxima do conteúdo. */
+    --header-h: 290px;
+    --content-w: 1228px;
+}
+
+/* Cores do letreiro (combinam com o tema). Troque à vontade:
+ *   --neon        cor de destaque do letreiro: item atual do menu, caixas de seleção e foco do teclado
+ *   --neon-rgb    a mesma cor em R G B, separados por espaço (sem rgb()): fundo do item atual do menu e luz do cabeçalho
+ *   --neon-sub    cor do display "SEMEANDO AMIZADES" (--neon-sub-rgb é o brilho dele)
+ *   --neon-power  força do brilho do display "SEMEANDO AMIZADES": 1 em fundo escuro; menos em fundo claro
+ *   --neon-halo   luz suave atrás do letreiro, no fundo do cabeçalho (0 = desligada; ex.: .1 liga) */
+:root {
+    --neon: #ea14e6;
+    --neon-rgb: 234 20 230;
+    --neon-sub: #6f1064;
+    --neon-sub-rgb: 234 20 230;
+    --neon-sub-touch: #6f1064;
+    --neon-power: .5;
+    --neon-halo: 0;
+}
+
+/* ====================================================================
+ * §0  VARIÁVEIS DE COR (:root)
+ * ==================================================================== */
+
+:root {
+    /* — Fundos — */
+    /* fundo da página; usado em: .sceditor-container, a.similar_artist, .similar_artist_header e mais 5 */
+    --bg-base: #fff;
+    /* fundo das caixas e do menu; usado em: a.BJinfoBox span, .box, .box2 e mais 1 */
+    --bg-raised: #fcf4fb;
+    /* fundo de destaques e balões; usado em: #menu, #menudrop ul ul, #menudrop ul ul ul ul e mais 1 */
+    --bg-overlay: #ecc9e6;
+    /* usado em: a.BJinfoBox span, form a.BJinfoBox span, .post_return a.BJinfoBox span */
+    --bg-header: #1d1d1d;
+
+    /* — Fundo da página (cor lisa na cor do tema) — */
+    /* usado em: body, #userinfo, #alerts e mais 1 */
+    --page-bg: #f7e1f3;
+
+    /* — Texto — */
+    /* usado em: body, a:hover, a.BJinfoBox span e mais 18 */
+    --text-primary: #000;
+    /* usado em: a.similar_artist, .similar_artist_header, .error_message e mais 8 */
+    --text-bright: #fff;
+    /* usado em: a.similar_artist:hover, #alerts a, #alerts .alertbar a:hover e mais 2 */
+    --text-secondary: #555;
+    /* usado em: .alertbar a:hover */
+    --text-5: #777;
+
+    /* — Bordas — */
+    /* usado em: input, dialog, .colhead e mais 4 */
+    --border: #000;
+    /* usado em: .head, .error_message, .save_message */
+    --border-sub: #666;
+
+    /* — Sombras e realces — */
+    /* usado em: input:focus, .sceditor-container:focus-within, #menu e mais 3 */
+    --shadow: #802855;
+    /* usado em: input:focus, button, select e mais 1 */
+    --shadow-soft: rgb(0 0 0 / .3);
+    /* usado em: input:focus, .sceditor-container:focus-within, body.bj-sticky-menu #searchbar_torrents input#to */
+    --shadow-strong: #b03080;
+
+    /* — Cores de status e extras — */
+    /* usado em: tr.resolution_header, .colhead */
+    --pink: #eab3e1;
+
+    /* — Caixa de Conexões — Seção 9 — */
+
+    /* Links da lista em repouso: tom próprio do tema, sem negrito */
+    --conn-link: #5e3b59;
+
+    /* Links no hover: cor de destaque do tema */
+    --conn-link-hover: #a02a74;
+
+    /* Títulos "Continuação de" / "Versão de" */
+    --conn-title: var(--text-primary);
+
+    /* Bolinhas (marcadores) das listas: mesma cor do título */
+    --conn-marker: var(--text-primary);
+
+    /* — Tabelas de índice da Ajuda/Regras — Seção 8 — */
+
+    /* Borda das células */
+    --idx-border: #bebebe;
+
+    /* Fundo da linha de cabeçalho */
+    --idx-head-bg: rgb(0 0 0 / .05);
+
+    /* — Legibilidade e contraste (Seção 7.1) — */
+
+    /* texto apagado, mas legível (≥ 4,5:1): barra de usuário e tags */
+    --text-dim: #999;
+
+    /* ===== CORES POR COMPONENTE =====
+     * Cada token abaixo pinta uma coisa só (o comentário diz onde). Para mudar uma
+     * parte do tema, troque aqui; não é preciso procurar a cor no resto do arquivo. */
+
+    /* — TEXTO E LINKS (tokens de cada componente) — */
+    /* links em repouso */
+    --link: #6f1064;
+    /* links da barra de usuário e texto dos botões .btn-default */
+    --text-light: #222;
+    /* texto dos tooltips em respostas (.post_return) */
+    --text-tooltip: #d4d4d4;
+    /* texto digitado nas barras de busca */
+    --text-search: #444;
+
+    /* — CAMPOS E SELECTS — */
+    /* borda de input e textarea */
+    --field-border-solid: rgb(49 47 47 / .94);
+    /* borda de #searchbars input */
+    --searchbars-input-border: #ccc;
+    /* fundo de #searchbars input */
+    --searchbars-input-bg: #f0e3ee;
+    /* fundo de #searchbars ul li ul li */
+    --searchbars-item-bg: #303030;
+    /* sugestão destacada da busca */
+    --bg-search-highlight: #454545;
+    /* borda dos selects */
+    --select-border: rgb(45 43 43 / .86);
+    /* fundo de select:hover */
+    --select-hover-bg: #fbfbfb;
+    /* borda de body.bj-sticky-menu #searchbar_torrents input#… */
+    --torrentssearch-border: #e070f0;
+
+    /* — CAIXAS, CABEÇALHOS E MENUS — */
+    /* fundo de dialog */
+    --dialog-bg: #eee;
+    /* fundo de #menudrop ul li.current-menu-item */
+    --current-menu-item-bg: #ddd;
+    /* fundo de #menudrop ul li:hover */
+    --menudrop-item-hover-bg: rgb(242 187 231 / .75);
+    /* texto de #menu ul li a:is(.active, :focus, :hover) */
+    --menu-link-hover-text: #565656;
+    /* cabeçalho das tabelas (.colhead) e caixas da barra de usuário */
+    --bg-colhead: #1c1c1c;
+    /* borda de .box */
+    --box-border: #cacaca;
+    /* borda de .box2 */
+    --box2-border: #cacaca;
+    /* título das caixas (.head) e cabeçalho escuro (.colhead_dark) */
+    --bg-head: #eab3e1;
+    /* texto dos botões das notificações */
+    --text-popup-buttons: #1c1a1a;
+    /* botões das notificações e sombra das mensagens do chat */
+    --bg-popup-buttons: #353535;
+    /* texto de #userinfo */
+    --userinfo-text: #6a6a6a;
+    /* texto de .head */
+    --head-text: #515151;
+
+    /* — AVISOS (BARRA DE ALERTA) — */
+    /* fundo do aviso */
+    --alertbar-bg: #d4a1cb;
+    /* texto de .alertbar */
+    --alertbar-text: #444;
+    /* links do aviso fora de #alerts */
+    --alertbar-link: #19191a;
+    /* texto de #alerts .alertbar a */
+    --alertbar-link-text: #19191a;
+    /* palavras em vermelho dentro do aviso (ex.: "Jogos") */
+    --alert-red: #b80000;
+    /* links coloridos dentro do aviso */
+    --alert-link: #0a5f87;
+
+    /* — TABELAS E TORRENTS — */
+    /* fundo de tr.rowa */
+    --rowa-bg: #f2f2f2;
+    /* borda de td */
+    --cell-border: #e860df;
+    /* texto de .colhead_dark */
+    --colhead-dark-text: #333;
+    /* linha de torrent dentro de um grupo */
+    --bg-row-group: #fafafa;
+    /* linha de torrent, grupo e linha ímpar (tr.row1) */
+    --bg-row: #f2f2f2;
+    /* bordas laterais das linhas de torrent */
+    --border-torrent: #282b2e;
+    /* mensagem privada não lida */
+    --bg-unread-pm: #ff7e7e;
+    /* fundo de tr.row2 */
+    --row2-bg: #fbfbfb;
+    /* linha de torrent, grupo e linha ímpar (tr.row1) */
+    --bg-row-2: #ececec;
+    /* linha de torrent no hover */
+    --bg-row-hover: #e6e6e6;
+    /* borda de td.shoutTable */
+    --shouttable-border: #333;
+    /* texto de tr.torrent .bookmark > a::before */
+    --bookmark-link-mark-text: #8c8c8c;
+
+    /* — CITAÇÕES E CHAT — */
+    /* links no chat */
+    --chat-link: #086687;
+    /* fundo das citações */
+    --quote-bg: rgb(235 188 236 / .27);
+    /* bordas laterais das citações */
+    --quote-border: #e16bcf;
+
+    /* — BOTÕES — */
+    /* o botão é um degradê: topo → brilho de 1px → meio → base */
+    /* fundo no hover */
+    --btn-hover: #d2aed7;
+    /* topo do degradê (botões e setas do carrossel) */
+    --btn-top: #f7cdfd;
+    /* borda dos botões */
+    --btn-border: #1b1b1b;
+    /* texto dos botões */
+    --btn-text: #0b0b0b;
+    /* texto do botão desativado */
+    --btn-disabled-text: #686868;
+
+    /* — ATALHOS (IR PARA O TOPO / FINAL) E CARROSSEL — */
+    /* fundo de #irtopo */
+    --irtopo-bg: #3498db;
+    /* fundo de #irtopo */
+    --irtopo-bg-2: #256f9c;
+    /* borda de #irtopo span */
+    --irtopo-label-border: #c0c0d0;
+    /* cor clara do degradê no hover */
+    --jump-hover: #38a6eb;
+    /* fundo de #irtopo:hover */
+    --irtopo-hover-bg: #318ecc;
+    /* fundo de #irfinal */
+    --irfinal-bg: #3498db;
+    /* fundo de #irfinal */
+    --irfinal-bg-2: #256f9c;
+    /* borda de #irfinal span */
+    --irfinal-label-border: #c0c0d0;
+    /* fundo de #irfinal:hover */
+    --irfinal-hover-bg: #318ecc;
+    /* borda das setas do carrossel */
+    --carousel-btn-border: #494649;
+    /* fundo de ul.bjqs-controls.v-centered li.bjqs-next a */
+    --bjqs-next-link-bg: #f7cdfd;
+    /* fundo da legenda do carrossel */
+    --carousel-caption-bg: rgb(254 254 254 / .74);
+    /* botões do carrossel */
+    --carousel-btn: #365a72;
+    /* botões do carrossel no hover */
+    --carousel-btn-hover: #d2aed7;
+    /* bolinha do slide atual e hover */
+    --carousel-marker-active: #999;
+    /* sombra de .featimg:hover */
+    --featimg-hover-shadow: rgb(176 48 128 / .65);
+
+    /* — RATIO, ESTATÍSTICAS E VOTOS — */
+    /* .r01 (ratio muito baixo) até .r20 (ratio alto) */
+    /* seeding na barra de usuário */
+    --stat-seed: #007b00;
+    /* leeching na barra de usuário */
+    --stat-leech: #d60000;
+    /* BJ-Pontos na barra de usuário */
+    --stat-points: #6f5736;
+    /* usado em: .r01 */
+    --ratio-01: #d41000;
+    /* usado em: .r03 */
+    --ratio-03: #d01f00;
+    /* usado em: .r04 */
+    --ratio-04: #c13900;
+    /* usado em: .r05 */
+    --ratio-05: #b84400;
+    /* usado em: .r06 */
+    --ratio-06: #b24900;
+    /* usado em: .r07 */
+    --ratio-07: #ad4d00;
+    /* usado em: .r08 */
+    --ratio-08: #995b00;
+    /* usado em: .r09 */
+    --ratio-09: #906000;
+    /* usado em: .r10 */
+    --ratio-10: #46761c;
+    /* usado em: .r20 */
+    --ratio-20: #387800;
+    /* voto positivo */
+    --vote-up: #007b00;
+    /* voto negativo */
+    --vote-down: #d60000;
+
+    /* — MENSAGENS DE STATUS E BADGES — */
+    /* fundo de a.similar_artist */
+    --similar-artist-bg: #444;
+    /* título "Artistas similares" */
+    --similar-head-bg: #666;
+    /* fundo da mensagem de erro */
+    --error-bg: #af2525;
+    /* fundo da mensagem de sucesso */
+    --save-bg: #f4e649;
+    /* texto da mensagem de sucesso */
+    --save-text: #492802;
+    /* borda do campo com erro (.elem_error) */
+    --field-error: #b00d0d;
+    /* selo "Internal": fundo */
+    --internal-bg: #132d4b;
+    /* selo "Internal": texto e bordas */
+    --internal: #3362aa;
+    /* selo "Internal": fundo no hover */
+    --internal-bg-hover: #353537;
+    /* selo "Internal": ícone */
+    --internal-icon: #fffbee;
+    /* fundo de .internalbox:hover::after */
+    --internalbox-mark-hover-bg: #333;
+
+    /* — MENU FIXO (ROLAGEM) — */
+    /* fundos translúcidos com desfoque */
+    /* menu */
+    --sticky-menu-bg: rgb(236 201 230 / .75);
+    /* barra de usuário */
+    --sticky-userinfo-bg: rgb(247 225 243 / .75);
+    /* campo de busca */
+    --sticky-search-bg: rgb(252 244 251 / .85);
+
+    /* — OUTROS — */
+    /* borda de table */
+    --table-border: #303030;
+    /* borda de table.forum_unread */
+    --forum-unread-border: #ffc0fb;
+    /* texto de .tags a */
+    --tags-link-text: #6a6a6a;
+    /* sombra de .destitems:hover */
+    --destitems-hover-shadow: rgb(176 48 128 / .6);
+}
+
+/* ====================================================================
+ * §1  DEFAULTS AUXILIARES (COMPONENTES MODERNOS)
+ *
+ * Camada de baixa prioridade (@layer): qualquer regra fora dela vence.
+ * ==================================================================== */
+
+@layer bj-defaults {
+    input,
+    textarea,
+    .sceditor-container textarea {
+        color: var(--border);
+    }
+
+    dialog {
+        color: var(--border);
+        background-color: var(--dialog-bg);
+    }
+
+    .sceditor-container {
+        background-color: var(--bg-base);
+    }
+}
+
+/* ====================================================================
+ * §12  DESTAQUE DOS FORMATOS (Dolby Atmos, Dolby Vision, HDR10+, 4K, 3D, Director's Cut...)
+ *
+ * Na linha "[MKV / H.265 / WEB-DL / 4K / Dolby Atmos / ...]" dos torrents, cada termo importante
+ * ganha só a cor do seu tipo (sem caixa e sem ícone, para combinar com o resto da linha). Os tipos
+ * são: imagem (Dolby Vision, HDR, 10-bit), áudio, resolução, idioma, edição, 3D e extras, cada um
+ * com tons próprios. Quem separa os termos é o script bj-release-tags.js, que coloca
+ * <span class="bj-tag bj-tag--tipo"> em volta de cada um (só CSS não consegue pintar um pedaço de
+ * texto solto). Sem o script nada muda. Os termos aparecem em versalete (maiúsculas pequenas).
+ * Este bloco fica no começo do arquivo de propósito: se o instalador cortar o CSS por tamanho,
+ * só o final se perde e as cores dos formatos continuam funcionando.
+ *
+ * ONDE MEXER
+ *   Cores de cada tipo        tokens logo abaixo (R G B separados por espaço)
+ *   Cinzas e divisória        --tag-base-cor, --tag-apagado-cor, --tag-div-cor
+ *   Brilho (4K, DV, HDR...)   --tag-brilho no fim do bloco (0 apaga)
+ *   Quais termos entram       lista GRUPOS no começo do script
+ *   Desligar um tipo          apague a regra dele aqui (ele volta a ser texto normal)
+ *   Etiqueta clicável         LINKAR no começo do script (true/false); estilo do link logo abaixo
+ * ==================================================================== */
+
+:root {
+    --tag-dv-rgb: 91 71 5;                /* Dolby Vision, DV */
+    --tag-hdr-rgb: 113 60 6;              /* HDR10+, HDR10, HDR, HLG */
+    --tag-depth-rgb: 67 78 9;             /* 10-bit, SDR */
+    --tag-atmos-rgb: 16 72 144;           /* Dolby Atmos, DTS:X */
+    --tag-lossless-rgb: 56 59 167;        /* TrueHD, DTS-HD, FLAC */
+    --tag-audio-rgb: 38 78 99;            /* DD+, DDP, AC3, DTS, AAC, 5.1 */
+    --tag-res-rgb: 150 8 20;              /* 4K, 8K, UHD */
+    --tag-restaur-rgb: 133 43 11;         /* Restauração/Remasterização 4K */
+    --tag-lang-rgb: 89 47 162;            /* Dual Áudio */
+    --tag-dub-rgb: 89 47 162;             /* Dublado, Nacional, Dublagem extra */
+    --tag-leg-rgb: 89 47 162;             /* Legendado */
+    --tag-edit-rgb: 5 86 11;              /* Director's Cut, Extended, Uncut, Unrated */
+    --tag-tela-rgb: 41 83 4;              /* IMAX, Open Matte, Ultrawide */
+    --tag-3d-rgb: 146 8 68;               /* 3D Full SBS, 3D Anáglifo... */
+    --tag-remux-rgb: 4 84 66;             /* Remux */
+    --tag-extra-rgb: 10 81 87;            /* Com extras, Somente extras, Comentários */
+}
+
+:root {
+    --tag-base-cor: #3c3238;              /* termos comuns (MKV, H.265, WEB-DL...) */
+    --tag-apagado-cor: #5c5058;           /* colchetes e texto solto da linha */
+    --tag-base-hover-rgb: 60 60 60;       /* destaque ao passar o mouse nos termos comuns */
+    --tag-div-cor: rgb(0 0 0 / .38);   /* divisória fina no lugar da barra "/" */
+}
+
+/* "span.bj-tag" (e não só ".bj-tag") para vencer a regra ".torrent span", que joga todo span da linha para a direita. */
+span.bj-tag {
+    float: none !important;
+    display: inline !important;
+    padding: 0;
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+    border-radius: 3px;
+}
+
+/* Cada tipo ganha a sua cor (os comuns, bj-tag--base, têm regra própria abaixo). */
+span.bj-tag:not(.bj-tag--base) {
+    color: rgb(var(--tag-rgb)) !important;
+}
+
+.bj-tag--dv {
+    --tag-rgb: var(--tag-dv-rgb, 91 71 5);
+}
+
+.bj-tag--hdr {
+    --tag-rgb: var(--tag-hdr-rgb, 113 60 6);
+}
+
+.bj-tag--depth {
+    --tag-rgb: var(--tag-depth-rgb, 67 78 9);
+}
+
+.bj-tag--atmos {
+    --tag-rgb: var(--tag-atmos-rgb, 16 72 144);
+}
+
+.bj-tag--lossless {
+    --tag-rgb: var(--tag-lossless-rgb, 56 59 167);
+}
+
+.bj-tag--audio {
+    --tag-rgb: var(--tag-audio-rgb, 38 78 99);
+}
+
+.bj-tag--res {
+    --tag-rgb: var(--tag-res-rgb, 150 8 20);
+}
+
+.bj-tag--restaur {
+    --tag-rgb: var(--tag-restaur-rgb, 133 43 11);
+}
+
+.bj-tag--lang {
+    --tag-rgb: var(--tag-lang-rgb, 89 47 162);
+}
+
+.bj-tag--dub {
+    --tag-rgb: var(--tag-dub-rgb, 89 47 162);
+}
+
+.bj-tag--leg {
+    --tag-rgb: var(--tag-leg-rgb, 89 47 162);
+}
+
+.bj-tag--edit {
+    --tag-rgb: var(--tag-edit-rgb, 5 86 11);
+}
+
+.bj-tag--tela {
+    --tag-rgb: var(--tag-tela-rgb, 41 83 4);
+}
+
+.bj-tag--3d {
+    --tag-rgb: var(--tag-3d-rgb, 146 8 68);
+}
+
+.bj-tag--remux {
+    --tag-rgb: var(--tag-remux-rgb, 4 84 66);
+}
+
+.bj-tag--extra {
+    --tag-rgb: var(--tag-extra-rgb, 10 81 87);
+}
+
+/* Contêiner, codec e fonte (MKV, H.265, WEB-DL...): cinza suave e peso normal, para os recursos coloridos aparecerem mais. */
+span.bj-tag--base {
+    padding: 0;
+    color: var(--tag-base-cor, #3c3238) !important;
+    font-weight: 400;
+}
+
+/* Etiqueta clicável: o script põe um <a> em volta, que leva à busca filtrada por aquele recurso.
+ * O <a> não pode mudar o visual (sem sublinhado, sem cor própria); o destaque ao passar o mouse é na etiqueta. */
+a.bj-tag-link {
+    color: inherit;
+    text-decoration: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    float: none !important;
+    display: inline !important;
+    background: none;
+    cursor: pointer;
+}
+
+/* Sem sublinhado em nenhum estado: o tema sublinha todo link no hover (a:hover), e o sublinhado
+ * do <a> passaria para os termos dentro dele. O !important garante que este bloco vença. */
+a.bj-tag-link,
+a.bj-tag-link:hover,
+a.bj-tag-link:focus,
+a.bj-tag-link:focus-visible,
+a.bj-tag-link:active {
+    text-decoration: none !important;
+}
+
+/* Termos comuns (MKV, Full HD, WEB-DL...) também são clicáveis: ao passar o mouse ganham um destaque claro e neutro. */
+span.bj-tag--base {
+    --tag-rgb: var(--tag-base-hover-rgb, 60 60 60);
+}
+
+/* Selo Free clicável (o script põe o <a> em volta do selo). */
+a.bj-tag-link:hover > strong.torrent_label.free,
+a.bj-tag-link:focus-visible > strong.torrent_label.free {
+    background: rgb(var(--tag-free-rgb, 4 85 38) / .18);
+    box-shadow: 0 0 0 2px rgb(var(--tag-free-rgb, 4 85 38) / .18);
+    border-radius: 3px;
+}
+
+a.bj-tag-link:hover > span.bj-tag,
+a.bj-tag-link:focus-visible > span.bj-tag {
+    background: rgb(var(--tag-rgb) / .18);
+    box-shadow: 0 0 0 2px rgb(var(--tag-rgb) / .18);
+}
+
+a.bj-tag-link:focus-visible {
+    outline: none;
+}
+
+/* ---- Resto da linha de formato: fonte (Amazon, Netflix...), grupo, Free e separadores -------------------
+ * O site pinta estes itens direto no HTML (vermelho puro, verde escuro), o que briga com as cores acima.
+ * Aqui eles ganham tons da mesma família, com a mesma luminância dos recursos. Vale só na listagem
+ * de torrents (.group_info); o selo INTERNAL não é mexido. */
+:root {
+    --tag-fonte-rgb: 102 66 5;            /* Amazon, Netflix, Crunchyroll, iTunes... */
+    --tag-grupo-rgb: 133 39 55;           /* Legends, Marotinhos... (grupo de release) */
+    --tag-free-rgb: 4 85 38;              /* selo Free */
+}
+
+/* Colchetes e barras: mais apagados que o texto, para os termos aparecerem. */
+.group_info {
+    color: var(--tag-apagado-cor, #5c5058);
+}
+
+.group_info .torrentinfo_release {
+    color: rgb(var(--tag-fonte-rgb, 102 66 5)) !important;
+    font-weight: 600;
+}
+
+.group_info strong[style*="color:red" i] {
+    color: rgb(var(--tag-grupo-rgb, 133 39 55)) !important;
+    font-weight: 600;
+}
+
+.group_info strong.torrent_label.free {
+    color: rgb(var(--tag-free-rgb, 4 85 38)) !important;
+    font-weight: 600;
+}
+
+/* Barras da linha: o script (v1.5) marca cada " / " com <span class="bj-sep">. O site põe "float: right" em todo
+ * span da linha, então a regra abaixo mantém a barra no lugar; depois ela vira uma divisória fina.
+ * Sem o script (v1.5) as barras "/" continuam normais. Para voltar às barras com o script, apague as regras
+ * "position", "color" e "::before" de span.bj-sep. */
+span.bj-sep {
+    float: none !important;
+    display: inline !important;
+    position: relative;
+    color: transparent;
+}
+
+span.bj-sep::before {
+    content: "";
+    position: absolute;
+    left: 45%;
+    top: .25em;
+    bottom: .15em;
+    width: 1px;
+    background: var(--tag-div-cor, rgb(0 0 0 / .38));
+}
+
+/* Versalete: termos da linha de formato em maiúsculas pequenas e com letras espaçadas (visual de rótulo). */
+.group_info span.bj-tag,
+.group_info .torrentinfo_release,
+.group_info strong[style*="color:red" i],
+.group_info strong.torrent_label.free {
+    text-transform: uppercase;
+    font-size: .85em;
+    letter-spacing: .07em;
+}
+
+/* ---- Respiro da linha e dos gêneros ---------------------------------------------------------------------
+ * Linhas um pouco mais espaçadas e os gêneros (acao, terror...) mais discretos: sem itálico, sem recuo,
+ * em tamanho menor, para o título e a linha de formato serem o foco. Vale só na listagem (.group_info). */
+.group_info {
+    line-height: 1.6;
+}
+
+.group_info div.tags {
+    padding-left: 0;
+    margin-top: 1px;
+    font-style: normal;
+    font-size: .9em;
+    letter-spacing: .02em;
+}
+
+/* Brilho: os recursos de imagem e resolução (4K, Dolby Vision, HDR, Dolby Atmos) ganham um halo suave
+ * da própria cor. Para tirar, apague esta regra ou ponha --tag-brilho: 0. */
+:root {
+    --tag-brilho: .22;
+}
+
+.group_info span.bj-tag--res,
+.group_info span.bj-tag--dv,
+.group_info span.bj-tag--hdr,
+.group_info span.bj-tag--atmos {
+    text-shadow: 0 0 7px rgb(var(--tag-rgb) / var(--tag-brilho));
+}
+
+/* ====================================================================
+ * §2  PALETA DE CORES E APARÊNCIA ESPECÍFICA DO TEMA
+ * ==================================================================== */
+
+/* ---- §2.1 Fundo Geral, Tipografia Base e Listas ------------------- */
+body {
+    color: var(--text-primary);
+    background-color: var(--page-bg);
+    font-size: 11px;
+    min-width: 950px;
+    font-family: Roboto, tahoma, helvetica, sans-serif;
+    overflow-wrap: break-word;
+}
+
+ul.nobullet {
+    list-style-type: none;
+}
+
+/* ---- §2.2 Links, Estados de Hover e Artistas Similares ------------ */
+a {
+    color: var(--link);
+    text-decoration: none;
+    border: none;
+    transition: color .25s, text-decoration .25s, opacity .25s;
+    font-weight: bold;
+}
+
+a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+a.similar_artist {
+    background-color: var(--similar-artist-bg);
+    color: var(--text-bright);
+    border: 1px solid var(--bg-base);
+    display: block;
+    padding: 1px 4px;
+}
+
+a.similar_artist:hover {
+    background-color: var(--text-secondary);
+}
+
+.similar_artist_header {
+    color: var(--text-bright);
+    background-color: var(--similar-head-bg);
+    border: 1px solid var(--bg-base);
+    padding: 3px 5px;
+}
+
+a.BJinfoBox span {
+    color: var(--bg-raised);
+    background: var(--bg-header) url("https://i.bj-share.info/ec01898d04940834f4312bb56df3f8c6.png") repeat scroll 0px center;
+    box-shadow: 0 1px 4px var(--text-primary);
+}
+
+/* ---- §2.3 Formulários, Campos de Entrada e Barra BBCode ----------- */
+input {
+    background: var(--bg-base);
+    border: 1px solid var(--field-border-solid);
+    box-shadow: inset 1px 2px 4px rgb(0 0 0 / .11);
+    padding: 2px 3px;
+    transition: border-color .15s linear, box-shadow .15s linear;
+}
+
+textarea {
+    background: var(--bg-base);
+    border: 1px solid var(--field-border-solid);
+    box-shadow: inset 1px 2px 4px rgb(0 0 0 / .11);
+    padding: 2px 3px;
+    width: 100%;
+    transition: border-color .15s linear, box-shadow .15s linear;
+    resize: vertical;
+}
+
+input:focus,
+form input:focus,
+form textarea:focus,
+textarea:focus,
+form button:focus,
+.sceditor-container iframe,
+.sceditor-container textarea,
+[contenteditable="true"]:focus {
+    border-color: var(--shadow);
+    box-shadow: inset 1px 2px 4px var(--shadow-soft), 0 0 15px var(--shadow-strong);
+    outline: none;
+}
+
+.sceditor-container:focus-within {
+    border: 1px solid var(--shadow);
+    box-shadow: 0 0 15px var(--shadow-strong);
+    outline: none;
+}
+
+/* ---- §2.4 Imagens, Badges de Status e Indicadores de Ratio -------- */
+img {
+    border: none;
+    max-width: 100%;
+}
+
+span.size1 {
+    font-size: .75em;
+}
+
+span.size2 {
+    font-size: 1em;
+}
+
+span.size3 {
+    font-size: 1.25em;
+}
+
+span.size4 {
+    font-size: 1.5em;
+}
+
+span.size5 {
+    font-size: 1.75em;
+}
+
+span.size6 {
+    font-size: 2em;
+}
+
+span.size7 {
+    font-size: 2.25em;
+}
+
+span.size8 {
+    font-size: 2.5em;
+}
+
+span.size9 {
+    font-size: 2.75em;
+}
+
+span.size10 {
+    font-size: 3em;
+}
+
+/* ---- §2.5 Cabeçalho, Logotipo e Rodapé ---------------------------- */
+#header {
+    /* Fundo: banner (--letreiro: 0) ou luz do neon atrás do letreiro (--letreiro: 1; força em
+     * --neon-halo). */
+    background: var(--banner) no-repeat calc(50% - var(--letreiro) * 5000px) top, radial-gradient(560px 170px at 50% 0, rgb(var(--neon-rgb) / calc(var(--neon-halo) * var(--letreiro))), transparent 70%);
+    width: 100%;
+    padding: 0;
+}
+
+#footer {
+    box-shadow: 0 0 10px 1px var(--text-primary);
+    margin-top: 140px;
+    width: 100%;
+    text-align: center;
+    padding: 1em 0;
+    border-top-width: 3px;
+    border-top-style: solid;
+    clear: both;
+}
+
+#logo a {
+    border: none;
+    width: 320px;
+    height: 150px;
+    display: block;
+}
+
+#logo a:hover {
+    border-color: currentcolor;
+}
+
+/* ---- §2.6 Menu Principal e Menus Dropdown ------------------------- */
+#menu {
+    background-color: var(--bg-overlay);
+    box-shadow: 0 1px 4px var(--shadow);
+    position: absolute;
+    top: calc(var(--header-h) + 5px);
+    width: 100%;
+    text-align: center;
+    font-size: 13.33px;
+    z-index: 1001;
+    min-width: 850px;
+}
+
+#menudrop ul a {
+    display: block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 32px;
+    padding: 0 15px;
+    transition: color .2s;
+}
+
+#menudrop ul li.current-menu-item {
+    background: var(--current-menu-item-bg);
+    border-bottom-width: 2px;
+    border-bottom-style: solid;
+}
+
+#menudrop ul ul {
+    background-color: var(--bg-overlay);
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 0;
+    text-align: left;
+}
+
+#menudrop ul ul ul ul {
+    background-color: var(--bg-overlay);
+    max-height: 300px;
+    overflow-y: auto;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    z-index: 1;
+}
+
+#menudrop ul li:hover {
+    background: var(--menudrop-item-hover-bg);
+}
+
+#menu ul li a:is(.active, :focus, :hover) {
+    color: var(--menu-link-hover-text);
+    text-decoration: none;
+}
+
+#bj-sticky-menu-lock {
+    background: transparent !important;
+    border-radius: 4px !important;
+    opacity: .45;
+    transition: background .15s, transform .15s, opacity .15s, filter .15s;
+    filter: grayscale(100%);
+}
+
+#bj-sticky-menu-lock:hover {
+    background: rgb(255 255 255 / .15) !important;
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* ---- §2.7 Barra de Informações do Usuário e Estatísticas ---------- */
+#userinfo {
+    background-color: var(--page-bg);
+    width: 100%;
+    text-align: center;
+    font-size: 10.67px;
+    padding: 3px 0;
+    z-index: 10;
+    min-width: 850px;
+    position: relative;
+    top: 35px;
+}
+
+#userinfo ul li {
+    color: var(--text-primary);
+    position: relative;
+    display: inline;
+    margin: 0 .1em;
+    line-height: 20px;
+    vertical-align: middle;
+    padding: 2px;
+}
+
+#userinfo a {
+    color: var(--text-light);
+}
+
+#stats_seeding .stat {
+    color: var(--stat-seed);
+}
+
+#stats_leeching .stat {
+    color: var(--stat-leech);
+}
+
+#stats_bjpontos .stat {
+    color: var(--stat-points);
+}
+
+#userinfo_username {
+    background: var(--bg-colhead);
+    left: 4%;
+}
+
+#userinfo_major {
+    background: var(--bg-colhead);
+    right: 4%;
+}
+
+/* ---- §2.8 Barras de Pesquisa e Notificações de Alerta ------------- */
+#searchbars input {
+    border: 1px solid var(--searchbars-input-border);
+    background-color: var(--searchbars-input-bg);
+    position: relative;
+    padding: 4px 10px;
+    font-size: .9em;
+    border-radius: 3px;
+}
+
+#searchbars ul li ul li {
+    background: var(--searchbars-item-bg);
+    margin: 0;
+    padding: 0;
+    display: block;
+    width: 100%;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+#searchbars ul li ul li.highlight {
+    background: var(--bg-search-highlight);
+}
+
+#alerts {
+    background-color: var(--page-bg);
+    position: relative;
+    margin-top: 32px;
+    margin-bottom: -60px;
+    padding: 10px 0;
+    width: 100%;
+    min-width: 850px;
+}
+
+#alerts a {
+    color: var(--text-secondary);
+}
+
+.alertbar {
+    background-color: var(--alertbar-bg);
+    color: var(--alertbar-text);
+    box-shadow: 0 0 2px var(--text-primary);
+    border-width: 1px;
+    border-style: solid;
+    text-align: center;
+    font-weight: 700;
+    font-size: .93em;
+    width: 432px;
+    margin: 0 auto 3px auto;
+    padding: 10px;
+    border-radius: 3px;
+}
+
+.alertbar.blend {
+    border-width: 1px;
+    border-style: solid;
+    width: 432px;
+    margin-top: -1px;
+}
+
+.alertbar a {
+    color: var(--alertbar-link);
+    text-decoration: underline;
+}
+
+.alertbar a:hover {
+    color: var(--text-5);
+    text-decoration: none;
+}
+
+/* Links do aviso do site (o #alerts no seletor vence "#alerts a"). */
+#alerts .alertbar a {
+    color: var(--alertbar-link-text);
+}
+
+#alerts .alertbar a:hover {
+    color: var(--text-secondary);
+}
+
+/* ---- §2.9 Estrutura de Conteúdo, Caixas e Painéis ----------------- */
+.box {
+    background-color: var(--bg-raised);
+    border: 1px solid var(--box-border);
+    box-shadow: 0 1px 3px var(--text-primary);
+    font-size: 11.87px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+}
+
+.box2 {
+    background-color: var(--bg-raised);
+    border: 1px solid var(--box2-border);
+    font-size: 11.87px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+}
+
+.head {
+    background: var(--bg-head);
+    box-shadow: 0 0 3px var(--shadow);
+    padding: 4px;
+    border-bottom: 2px solid var(--border-sub);
+}
+
+.tags a:hover {
+    text-decoration: none;
+}
+
+.noborder {
+    border: none;
+}
+
+/* ---- §2.10 Tabelas, Cabeçalhos e Linhas Alternadas ---------------- */
+table {
+    border: 1px solid var(--table-border);
+    box-shadow: 0 1px 3px var(--text-primary);
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabelaFixa {
+    table-layout: auto;
+}
+
+tr.resolution_header,
+tr.season_header,
+td.season_header {
+    background: var(--pink) !important;
+}
+
+tr {
+    border-width: 1px;
+    border-style: solid;
+}
+
+tr.rowa {
+    background-color: var(--rowa-bg);
+}
+
+td,
+th {
+    border-color: var(--cell-border);
+    padding: 5px;
+    text-align: left;
+}
+
+.colhead {
+    background: var(--pink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+}
+
+.colhead td {
+    padding-left: 10px;
+    padding-right: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.colhead_dark {
+    background-color: var(--bg-head);
+    color: var(--colhead-dark-text);
+    box-shadow: 0 0 3px var(--shadow);
+    vertical-align: middle;
+    border-bottom-width: 2px;
+    border-bottom-style: solid;
+}
+
+.error_message {
+    border: 1px solid var(--border-sub);
+    background-color: var(--error-bg);
+    color: var(--text-bright);
+    padding: 3px 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+.save_message {
+    border: 1px solid var(--border-sub);
+    background-color: var(--save-bg);
+    color: var(--save-text);
+    padding: 3px 0;
+    text-align: center;
+    font-weight: 700;
+}
+
+.noty_message {
+    background: url("https://bj-share.info/static/common/icons/bj.svg") no-repeat 4px 7px;
+    height: 33px;
+    background-size: 26px 16px;
+    display: block;
+}
+
+.noty_buttons a {
+    color: var(--text-popup-buttons);
+    border-radius: 3px;
+    margin: 5px;
+    padding: 2px 5px;
+}
+
+.elem_error {
+    border: 3px solid var(--field-error);
+}
+
+/* — Ícones de expandir/recolher torrents agrupados por categoria — */
+.show_torrents {
+    background: url("https://bj-share.info/static/common/icons/plus.svg") no-repeat;
+    background-size: contain;
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+}
+
+.hide_torrents {
+    background: url("https://bj-share.info/static/common/icons/minus.svg") no-repeat;
+    background-size: contain;
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+}
+
+.show_torrents_link {
+    border: none;
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+.cat_list tr td {
+    border: none;
+}
+
+tr.group_torrent {
+    background-color: var(--bg-row-group);
+}
+
+tr.torrent {
+    background-color: var(--bg-row);
+    border-left-color: var(--border-torrent) !important;
+    border-right-color: var(--border-torrent) !important;
+    border-left-width: 1px !important;
+    border-left-style: solid !important;
+    border-right-width: 1px !important;
+    border-right-style: solid !important;
+    font-size: 11.84px;
+    transition: background-color .2s ease;
+}
+
+table.forum_unread {
+    border-color: var(--forum-unread-border);
+}
+
+tr.unreadpm {
+    background-color: var(--bg-unread-pm);
+}
+
+table.shoutTable a {
+    color: var(--chat-link);
+}
+
+tr.row1 {
+    background-color: var(--text-bright);
+}
+
+tr.row2 {
+    background-color: var(--row2-bg);
+}
+
+/* ---- §2.11 Listagem de Torrents, Detalhes e Tópicos --------------- */
+.torrent_table tr.group {
+    background: var(--bg-row-2);
+    box-shadow: 0 -6px 5px -5px rgb(0 0 0 / .4);
+}
+
+/* [cascata] manter depois de `.torrent_table tr.group`. */
+tr:is(.torrent, .group_torrent, .group):hover {
+    background-color: var(--bg-row-hover);
+}
+
+.last_read {
+    background: url("https://bj-share.info/static/styles/bj-blue/images/go_last_read.png") no-repeat center center;
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+}
+
+.last_read a:hover {
+    border-color: currentcolor;
+}
+
+.unread_locked_sticky {
+    background: url("https://bj-share.info/static/common/icons/unread_locked_sticky.svg") no-repeat center / 17px auto;
+}
+
+.read_locked_sticky {
+    background: url("https://bj-share.info/static/common/icons/read_locked_sticky.svg") no-repeat center / 17px auto;
+}
+
+.unread_sticky {
+    background: url("https://bj-share.info/static/common/icons/unread_sticky.svg") no-repeat center / 17px auto;
+}
+
+.read_sticky {
+    background: url("https://bj-share.info/static/common/icons/read_sticky.svg") no-repeat center / 17px auto;
+}
+
+.unread_locked {
+    background: url("https://bj-share.info/static/common/icons/unread_locked.svg") no-repeat center / 17px auto;
+}
+
+.read_locked {
+    background: url("https://bj-share.info/static/common/icons/read_locked.svg") no-repeat center / 17px auto;
+}
+
+.unread {
+    background: url("https://bj-share.info/static/common/icons/unread.svg") no-repeat center / 17px auto;
+}
+
+.read {
+    background: url("https://bj-share.info/static/common/icons/read.svg") no-repeat center / 17px auto;
+}
+
+strong.quoteheader {
+    color: var(--text-secondary);
+}
+
+tbody {
+    background: var(--bg-base);
+}
+
+.torrent_label.bjtooltip:is(.leeching, .seeding, .tl_snatched, .snatched, .repack) {
+    background-color: initial !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    color: transparent !important;
+}
+
+.torrent_label.bjtooltip.leeching {
+    background-image: url("https://bj-share.info/static/common/Downloadv2.svg") !important;
+    width: 15px;
+    height: 14px;
+}
+
+.torrent_label.bjtooltip.seeding {
+    background-image: url("https://bj-share.info/static/common/Seedv2.svg") !important;
+    width: 15px;
+    height: 13px;
+}
+
+.torrent_label.bjtooltip.tl_snatched,
+.torrent_label.bjtooltip.snatched {
+    background-image: url("https://bj-share.info/static/common/check.svg") !important;
+    width: 15px;
+    height: 15px;
+}
+
+.torrent_label.bjtooltip.repack {
+    background-image: url("https://bj-share.info/static/common/Repackv2.svg") !important;
+    width: 15px;
+    height: 14px;
+}
+
+/* ---- §2.12 Citações (Blockquote), Mídia, Enquetes e Fórum --------- */
+blockquote {
+    background-color: var(--quote-bg);
+    border-bottom-color: rgb(0 0 0 / .1);
+    border-left-color: var(--quote-border);
+    border-right-color: var(--quote-border);
+    border-top-color: rgb(0 0 0 / .1);
+}
+
+/* Trailers – largura quase total, menos pixelado na primeira carga */
+iframe:is(.youtube, .dailymotion, [src*="cdpn.io"], [src*="codepen.io"], [src*="youtube.com"], [src*="youtube-nocookie.com"]) {
+    display: block !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    border: none !important;
+    min-height: 200px;
+}
+
+@supports not (aspect-ratio: 1) {
+    iframe:is(.youtube, .dailymotion, [src*="cdpn.io"], [src*="codepen.io"], [src*="youtube.com"], [src*="youtube-nocookie.com"]) {
+        height: calc((min(100vw, 1200px)) * 9 / 16) !important;
+    }
+}
+
+.last_read a {
+    border: none;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#forum_search_cat_list,
+#forum_search_cat_list tr {
+    border: none;
+}
+
+.left_poll {
+    background: url("https://bj-share.info/static/styles/bj-blue/images/bar_left.gif") no-repeat center center;
+    width: 2px;
+    height: 9px;
+    float: left;
+    margin: 0;
+    padding: 0;
+}
+
+.center_poll {
+    background: url("https://bj-share.info/static/styles/bj-blue/images/bar.gif") repeat;
+    height: 9px;
+    float: left;
+    margin: 0;
+    padding: 0;
+}
+
+.right_poll {
+    background: url("https://bj-share.info/static/styles/bj-blue/images/bar_right.gif") no-repeat center center;
+    width: 2px;
+    height: 9px;
+    float: left;
+    margin: 0;
+    padding: 0;
+}
+
+.curtain {
+    background-color: var(--text-primary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2500;
+}
+
+form tr {
+    background-color: var(--text-bright);
+    box-shadow: 0 0 0 var(--text-primary);
+}
+
+.autocomplete-suggestions {
+    background: var(--bg-base);
+    border-width: 1px;
+    border-style: solid;
+}
+
+/* ---- §2.13 Chat e Mensagens Rápidas (Shoutbox) -------------------- */
+.chat_mark_bg {
+    background-color: rgb(0 0 0 / .08);
+    border: none;
+    padding: 5px;
+    text-align: left;
+}
+
+/* [cascata] manter depois de `iframe.youtube`/`iframe.dailymotion`. */
+table.shoutTable {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+/* [cascata] manter depois de `iframe.youtube`/`iframe.dailymotion`. */
+td.shoutTable {
+    border: 1px solid var(--shouttable-border);
+    box-shadow: 0 0 1px var(--bg-popup-buttons);
+    padding: 8px;
+    text-align: left;
+    font-size: 11.6px;
+}
+
+/* ---- §2.14 Botões, Controles e Menus de Seleção ------------------- */
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    background: var(--btn-hover);
+}
+
+button,
+input[type="button"],
+input[type="submit"] {
+    background: var(--btn-top);
+    border-color: var(--btn-border);
+    box-shadow: 0 1px 4px var(--shadow-soft);
+    color: var(--btn-text);
+}
+
+button[onclick="atualizarLancamentos()"] {
+    border-width: 1px;
+    border-style: solid;
+    padding-top: 8px;
+    padding-bottom: 7px;
+}
+
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled {
+    color: var(--btn-disabled-text);
+    cursor: default;
+}
+
+select {
+    background-image: url("https://bj-share.info/static/common/icons/svg-viewer.svg");
+    background-color: var(--text-bright);
+    border: 1px solid var(--select-border);
+    box-shadow: inset 1px 2px 4px var(--shadow-soft);
+    color: var(--text-primary);
+    -webkit-appearance: none;
+    appearance: none;
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 10px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color .1s linear, border-color .1s linear;
+    padding: 5px 25px 5px 5px;
+}
+
+select:hover {
+    background-color: var(--select-hover-bg);
+}
+
+select a.active,
+select a:hover {
+    color: var(--text-primary);
+}
+
+.open > .dropdown-menu {
+    display: block;
+    border-width: 1px;
+    border-style: solid;
+    overflow-y: auto;
+    z-index: 1;
+    max-height: 227px;
+    position: absolute;
+}
+
+.multiselect-container > li > a > label:is(.radio, .checkbox) {
+    margin: 0;
+}
+
+.btn:hover,
+.btn:focus {
+    text-decoration: none !important;
+}
+
+/* ---- §2.15 Atalhos Fixos de Navegação (#irtopo, #irfinal) --------- */
+#irtopo {
+    background-image: linear-gradient(to top, var(--irtopo-bg), var(--irtopo-bg-2));
+    bottom: 60px;
+}
+
+#irtopo span {
+    border-top-color: transparent;
+    border-right-color: transparent;
+    border-left-color: transparent;
+    border-bottom-color: var(--irtopo-label-border);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -12px;
+    height: 0;
+    width: 0;
+    border-width: 8px;
+    border-style: solid;
+}
+
+#irtopo:hover {
+    background-image: linear-gradient(to top, var(--jump-hover), var(--irtopo-hover-bg));
+    opacity: 1;
+}
+
+#irfinal {
+    background-color: var(--irfinal-bg);
+    background-position: initial;
+    background-size: initial;
+    background-repeat: initial;
+    background-image: linear-gradient(to bottom, var(--irfinal-bg), var(--irfinal-bg-2));
+    bottom: 10px;
+}
+
+#irfinal span {
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+    border-top-color: var(--irfinal-label-border);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -4px;
+    height: 0;
+    width: 0;
+    border-width: 8px;
+    border-style: solid;
+}
+
+#irfinal:hover {
+    background-color: var(--jump-hover);
+    background-position: initial;
+    background-size: initial;
+    background-repeat: initial;
+    background-image: linear-gradient(to bottom, var(--jump-hover), var(--irfinal-hover-bg));
+    opacity: 1;
+}
+
+/* ---- §2.16 Tooltips Informativos e Caixas Flutuantes -------------- */
+form a.BJinfoBox span {
+    color: var(--bg-raised);
+    background: var(--bg-header) url("https://i.bj-share.info/ec01898d04940834f4312bb56df3f8c6.png") repeat scroll 0px center !important;
+    box-shadow: 0 1px 4px var(--text-primary);
+}
+
+.post_return a.BJinfoBox span {
+    color: var(--text-tooltip);
+    background: var(--bg-header) url("https://i.bj-share.info/ec01898d04940834f4312bb56df3f8c6.png") repeat scroll 0px center !important;
+    box-shadow: 0 1px 4px var(--text-primary);
+}
+
+/* [cascata] manter depois de `.alertbar a:hover`, `.tags a:hover`. */
+a.BJinfoBox:hover {
+    color: var(--text-primary);
+}
+
+[data-tooltip]::before {
+    background-color: var(--text-primary);
+    color: var(--text-bright);
+    position: absolute;
+    bottom: 150%;
+    left: 50%;
+    margin-left: -45px;
+    padding: 7px;
+    min-width: 66px;
+    border-radius: 3px;
+    content: attr(data-tooltip);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 400;
+    border-width: 1px;
+    border-style: solid;
+}
+
+[data-tooltip]::after {
+    border-top-color: var(--border);
+    border-right-color: transparent;
+    border-left-color: transparent;
+    position: absolute;
+    bottom: 150%;
+    left: 50%;
+    margin-left: -5px;
+    width: 0;
+    border-top-width: 5px;
+    border-top-style: solid;
+    border-right-width: 5px;
+    border-right-style: solid;
+    border-left-width: 5px;
+    border-left-style: solid;
+    content: " ";
+    font-size: 0;
+    line-height: 0;
+}
+
+/* ---- §2.17 Sliders e Carrossel de Destaques (BJQS) ---------------- */
+ul.bjqs-controls.v-centered li.bjqs-next a,
+ul.bjqs-controls.v-centered li.bjqs-prev a {
+    border-color: var(--carousel-btn-border);
+    background-color: var(--bjqs-next-link-bg);
+    background-repeat: no-repeat;
+    color: var(--text-primary);
+    text-shadow: 0 1px 0 rgb(0 0 0 / .1);
+}
+
+p.bjqs-caption {
+    color: var(--text-primary);
+    background: var(--carousel-caption-bg);
+    font-family: "Varela Round", sans-serif;
+    display: block;
+    width: 190px;
+    margin: 25px;
+    padding: 2%;
+    position: absolute;
+    bottom: -10px;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+ul.bjqs-controls.v-centered li a {
+    background: var(--carousel-btn);
+    color: var(--text-bright);
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+ul.bjqs-controls.v-centered li a:hover {
+    background: var(--carousel-btn-hover);
+    text-decoration: none;
+}
+
+ol.bjqs-markers li a {
+    background: var(--border);
+    color: var(--text-bright);
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+ol.bjqs-markers li a:hover,
+ol.bjqs-markers li.active-marker a {
+    background: var(--carousel-marker-active);
+}
+
+/* ---- §2.18 Badges Internos, Modais, Diálogos e Avisos ------------- */
+.internalbox {
+    background: var(--internal-bg) !important;
+    color: var(--text-bright) !important;
+    border-left-color: var(--internal);
+    border-right-color: var(--internal);
+    padding: 1px 2px;
+    border-left-width: 3px;
+    border-left-style: solid;
+    border-right-width: 3px;
+    border-right-style: solid;
+    border-radius: 4px;
+    transition: background .2s ease;
+    position: relative;
+}
+
+.internalbox:hover {
+    background: var(--internal-bg-hover);
+}
+
+.internalbox::before {
+    color: var(--internal-icon) !important;
+    content: "" !important;
+    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free" !important;
+    font-size: 10px !important;
+    margin-right: 2px !important;
+}
+
+.internalbox:hover::after {
+    background-color: var(--internalbox-mark-hover-bg);
+    color: var(--text-bright);
+    box-shadow: 0 2px 5px var(--shadow-soft);
+    border: 1px solid var(--border);
+    content: "Este é um lançamento Internal, feito por um uploader do BJ-Share.";
+    position: absolute;
+    bottom: 130%;
+    left: 240%;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px !important;
+    line-height: 1.4;
+    white-space: nowrap;
+    z-index: 9999;
+    font-weight: 500;
+    pointer-events: none;
+}
+
+dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 8px;
+    padding: 1.5rem;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+#noteAlertMsg {
+    box-shadow: none;
+    position: absolute;
+    z-index: 6001;
+    top: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    line-height: 2.5;
+    overflow: hidden;
+}
+
+/* ====================================================================
+ * §3  ESTRUTURA GLOBAL E LAYOUT RESPONSIVO (BASE COMUM)
+ * ==================================================================== */
+
+/* ---- §3.1 Reset Global de Box Model e Fundo Base ------------------ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ---- §3.2 Tipografia e Elementos Básicos -------------------------- */
+h1,
+h2,
+h3,
+h4 {
+    margin: 5px 0;
+    font-weight: 700;
+}
+
+h2 {
+    text-align: center;
+    font-size: 16px;
+}
+
+h4 {
+    font-size: 10.67px;
+}
+
+p {
+    margin: 10px 5px;
+}
+
+li {
+    margin: 5px 5px;
+}
+
+ul {
+    padding-left: 5px;
+    left: .5%;
+}
+
+ol {
+    margin-left: 1em;
+}
+
+p.min_padding {
+    margin: 2px 0;
+}
+
+/* ---- §3.4 Formulários, Campos e Mídia Básica ---------------------- */
+.BBCodeToolbar-icon {
+    height: 20px;
+    width: 20px;
+}
+
+.dropzone {
+    border-width: 1px;
+}
+
+.edit_changelog textarea {
+    width: 600px;
+}
+
+.sidebar img {
+    max-width: 98%;
+    margin: 3px 0 0 0;
+}
+
+.featimg {
+    max-width: 100% !important;
+    margin: 4px 0 0 7px !important;
+}
+
+ul.collage_images img {
+    height: 99%;
+    width: 100%;
+    max-width: 215px;
+    max-height: 321px;
+    margin-left: 10%;
+    margin-top: 1%;
+    margin-bottom: 0;
+}
+
+li.bjqs-slide img,
+#banner-fade img,
+#banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: center;
+    display: block;
+}
+
+/* ---- §3.5 Chat, Formulários e Controles --------------------------- */
+input::placeholder,
+textarea::placeholder {
+    opacity: 1;
+}
+
+/* ---- §3.8 Estrutura Principal da Página --------------------------- */
+
+/* [cascata] manter antes de `.thin`, `.widethin`. */
+.field_div {
+    margin-bottom: 10px;
+    margin-top: 1px;
+}
+
+ul.thin {
+    margin: 0 0 0 25px;
+    padding: 0;
+}
+
+ul.thin li {
+    margin: 0;
+    padding: 0;
+}
+
+#content {
+    background-color: transparent;
+    margin: auto;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    top: 60px;
+}
+
+#wrapper {
+    width: 100%;
+    margin: 0 auto;
+}
+
+#logo {
+    width: 100%;
+    height: var(--header-h);
+    margin: 0 auto;
+}
+
+.thin {
+    max-width: var(--content-w);
+    margin: 0 auto;
+}
+
+#content form.search_form + .torrent_table {
+    margin-top: 20px;
+}
+
+/* ---- §3.9 Menu Principal e Dropdowns ------------------------------ */
+#menudrop ul {
+    list-style: none;
+    position: relative;
+    float: left;
+    margin: 0;
+    padding: 0;
+}
+
+#menudrop ul li {
+    position: relative;
+    float: left;
+    margin: 0;
+    padding: 0;
+    width: 145px;
+}
+
+#menudrop ul ul ul {
+    top: 0;
+    left: 100%;
+}
+
+#menudrop ul ul li {
+    float: none;
+    width: 145px;
+}
+
+#menudrop ul ul li:last-child {
+    border-bottom-width: medium;
+    border-bottom-style: none;
+}
+
+#menudrop ul ul a {
+    line-height: 120%;
+    padding: 10px 15px;
+}
+
+/* Submenu abre com o mouse e também com Tab (teclado). */
+#menudrop ul li:hover > ul {
+    display: block;
+}
+
+#menudrop ul li:has(> a:focus-visible) > ul,
+#menudrop ul ul:has(:focus-visible) {
+    display: block;
+}
+
+/* ---- §3.10 Barra de Usuário e Estatísticas (#userinfo) ------------ */
+#userinfo ul {
+    display: inline;
+    margin: 0 .8%;
+    padding: 4px;
+}
+
+#userinfo a:hover {
+    color: var(--text-secondary);
+    text-decoration: underline;
+}
+
+#userinfo b a {
+    font-weight: 400;
+    font-size: .9em;
+}
+
+:is(#stats_bjpontos, #stats_leeching, #stats_ratio, #stats_seeding) .stat {
+    font-weight: 700;
+}
+
+#userinfo_username,
+#userinfo_major {
+    position: absolute;
+    top: 10px;
+    width: 202px;
+    text-align: center;
+    font-size: 10.67px;
+    padding: 3px 0;
+    z-index: 10;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+}
+
+#userinfo_major .brackets::before,
+#userinfo_major .brackets::after {
+    font-weight: 700;
+}
+
+ul.stats li {
+    padding: 0 0 1px 0;
+}
+
+/* ---- §3.11 Busca, Alertas e Seletores (#searchbars, #alerts) ------ */
+#searchbars {
+    position: absolute;
+    top: 263px;
+    width: 100%;
+    text-align: center;
+    padding: 4px 0;
+    min-width: 850px;
+}
+
+#searchbars ul {
+    margin: 0 auto;
+    display: block;
+}
+
+#searchbars ul li {
+    display: inline;
+    margin: 0 1px;
+    list-style: none;
+    position: relative;
+}
+
+#searchbars ul li ul {
+    display: block;
+    position: absolute;
+    top: 1em;
+    left: 0;
+    z-index: 1000;
+    width: 12em;
+    margin-top: 12px;
+}
+
+#searchbars ul li form {
+    display: inline;
+}
+
+/* ---- §3.12 Utilitários de Visibilidade e Alinhamento -------------- */
+.hidden,
+input.hidden {
+    display: none;
+}
+
+/* [cascata] manter depois de `.field_div` e antes de `.min_padding`, `.spellcheck`. */
+.widethin {
+    width: 95%;
+    margin: 0 auto;
+}
+
+div.linkbox {
+    text-align: center;
+    padding: 5px;
+}
+
+.center {
+    text-align: center;
+}
+
+.right {
+    text-align: right;
+}
+
+.min_padding {
+    padding: 0;
+    margin: 0;
+}
+
+.nobr {
+    white-space: nowrap;
+}
+
+.number_column {
+    text-align: center;
+    padding-left: 5px;
+}
+
+.spellcheck {
+    margin: 25px 0;
+    font-size: 1.25em;
+    font-weight: 700;
+}
+
+.two_columns {
+    width: 47%;
+}
+
+.vertical_space {
+    margin-bottom: 10px;
+}
+
+.torrent_table tr .center {
+    vertical-align: middle;
+    text-align: center;
+}
+
+/* ---- §3.13 Containers, Caixas, Sidebar e Imagens ------------------ */
+.pad {
+    padding: .5em;
+    font-family: inter, Roboto, tahoma, helvetica, sans-serif;
+    overflow-wrap: break-word;
+    word-break: inherit;
+}
+
+.sidebar .pad {
+    padding: 1px;
+}
+
+.pad h3,
+.pad h4,
+.padbox h3,
+.padbox h4 {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.sidebar {
+    float: right;
+    width: clamp(135px, calc(22.6vw + 44.6px), 276px);
+}
+
+ul.collage_images {
+    padding: 0;
+    border-collapse: collapse;
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 15px;
+}
+
+ul.collage_images li a {
+    display: contents;
+    height: 100%;
+    overflow: hidden;
+}
+
+.body {
+    padding-left: 4.5px;
+    padding-right: 4.5px;
+}
+
+.main_column {
+    overflow: hidden;
+    padding-right: 10px;
+
+    /* Sombra das caixas: o overflow: hidden acima (que contém a lateral flutuante) cortava a sombra
+     * à esquerda. Com overflow: clip e 32px de folga ela aparece inteira, sem mover nada de lugar.
+     * Navegadores sem suporte (Chrome anterior ao 90) ignoram estas linhas e ficam como antes.
+     * Mantenha a folga maior que o espalhamento da sombra das caixas. */
+    display: flow-root;
+    overflow: clip;
+    overflow-clip-margin: 32px;
+}
+
+.main_column table {
+    margin-bottom: 10px;
+}
+
+.tags {
+    padding: 0 0 0 20px;
+    font-style: italic;
+}
+
+div.sidebar #event_div {
+    margin-left: -232px;
+}
+
+.torrent_table div.tags {
+    font-weight: 400;
+}
+
+table.forum_post td.body {
+    max-width: 675px;
+}
+
+/* ---- §3.14 Tabelas, Cabeçalhos e Mensagens ------------------------ */
+.width5 {
+    width: 3%;
+}
+
+.width50 {
+    width: 60%;
+}
+
+.message_table .width95 {
+    width: 28%;
+}
+
+.colhead th,
+td.colhead {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+td.label {
+    font-weight: 700;
+    width: 180px;
+    padding-top: 10px;
+}
+
+table.slice {
+    margin-top: -1px;
+}
+
+.noty_text {
+    margin: 0 0 0 23px;
+}
+
+.torrent_table tr {
+    vertical-align: top;
+}
+
+#torrent_table {
+    border-collapse: collapse;
+    font-size: 100%;
+}
+
+table#torrent_table.torrent_table {
+    margin: auto;
+}
+
+table.forum_post td {
+    border-width: 1px;
+    border-style: solid;
+}
+
+td.avatar {
+    width: 158px;
+    padding: 4px;
+}
+
+/* [cascata] manter antes de `ul .invitetree`. */
+.permission_container input {
+    margin: 0 3px 5px 0;
+    vertical-align: top;
+}
+
+ul .invitetree {
+    margin: 0 0 0 25px;
+}
+
+.invitetree li {
+    list-style: none;
+    margin: 10px 2px;
+}
+
+ul.bjqs-controls {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 10;
+}
+
+ul.bjqs-controls.v-centered {
+    position: absolute;
+    top: 104%;
+    left: 5%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+ul.bjqs-controls.v-centered li.bjqs-next a,
+ul.bjqs-controls.v-centered li.bjqs-prev a {
+    min-width: 100px;
+    cursor: pointer;
+    vertical-align: middle;
+    text-align: center;
+    padding: 6px 8px;
+    letter-spacing: .075em;
+}
+
+/* ---- §3.15 Listagem e Filtros de Torrents ------------------------- */
+.filter_torrents {
+    width: 100%;
+    margin: auto;
+}
+
+.filter_torrents .submit {
+    text-align: right;
+    padding-top: 5px;
+}
+
+/* [cascata] manter depois de `.filter_torrents .submit`. */
+.colhead .sign,
+.colhead_dark .sign {
+    padding: 0 8px;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.torrent {
+    transition: background-color .2s ease;
+}
+
+.group_torrent span {
+    float: right;
+}
+
+.torrent span {
+    font-weight: 400;
+    float: right;
+}
+
+.torrent_label.bjtooltip:is(.leeching, .seeding, .tl_snatched, .snatched, .repack) {
+    display: inline-block;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+    vertical-align: -3px;
+    flex-shrink: 0;
+    transition: transform .2s ease;
+}
+
+.torrent_label.bjtooltip:is(.leeching, .seeding, .tl_snatched, .snatched, .repack):hover {
+    transform: scale(1.15);
+}
+
+/* ---- §3.16 Citações e Mídia Embutida ------------------------------ */
+blockquote,
+blockquote blockquote blockquote blockquote,
+blockquote blockquote blockquote blockquote blockquote blockquote,
+blockquote blockquote,
+blockquote blockquote blockquote blockquote blockquote,
+blockquote blockquote blockquote,
+blockquote blockquote blockquote blockquote blockquote blockquote blockquote {
+    border-left-width: 2px;
+    border-style: solid;
+    border-right-width: 2px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-radius: 4px;
+    margin: 10px;
+    padding: 10px;
+}
+
+a.BJinfoBox span,
+form a.BJinfoBox span,
+.post_return a.BJinfoBox span {
+    position: absolute;
+    min-width: 197px;
+    line-height: 15px;
+    visibility: hidden;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: normal;
+    padding: 7px 5px;
+    margin-left: -25px;
+    opacity: 0;
+    bottom: 0;
+    transition: opacity .3s, bottom .3s;
+    border-width: 1px;
+    border-style: solid;
+}
+
+/* ---- §3.17 Fórum, Leitura e Estados de Tópicos -------------------- */
+.post_id {
+    font-weight: 400;
+}
+
+/* ---- §3.18 Permissões, Enquetes e Overlays ------------------------ */
+.permission_head {
+    width: 400px;
+    margin: 0 auto;
+}
+
+.permissions {
+    width: 930px;
+    margin: 0 auto;
+}
+
+.permission_container {
+    float: left;
+    width: 310px;
+    padding: 5px;
+}
+
+.submit_container {
+    clear: both;
+    text-align: right;
+}
+
+.user_options .options_list li {
+    margin: 0;
+}
+
+.lightbox {
+    position: fixed;
+    text-align: center;
+    top: 5%;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    padding: 0;
+    z-index: 2501;
+    overflow: auto;
+}
+
+ul.poll li {
+    padding: 0 0 0 10px;
+    margin: 0;
+    clear: left;
+}
+
+ul.poll li.graph {
+    margin-bottom: 3px;
+    padding-left: 20px;
+}
+
+/* ---- §3.19 Selects, Multiselect e Dropdowns ----------------------- */
+#cat-selector ul {
+    width: 100%;
+}
+
+#cat-selector ul li {
+    display: inline;
+    width: 12em;
+    height: 1em;
+    float: left;
+}
+
+select:focus {
+    outline: none;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+button,
+input[type="button"],
+input[type="submit"] {
+    cursor: pointer;
+    outline: 0;
+    transition: background .15s linear, box-shadow .15s linear, transform .12s ease, border-color .15s linear;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin: .5% 0 0 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    display: inline-flex;
+}
+
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+/* ---- §3.20 Atalhos Fixos de Navegação (#irtopo, #irfinal) --------- */
+#irtopo,
+#irfinal {
+    position: fixed;
+    right: 10px;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    border-width: 1px;
+    border-style: solid;
+    text-indent: -9999px;
+    display: none;
+    border-radius: 6px;
+}
+
+/* ---- §3.21 Tooltips BJinfoBox e Data-Tooltip ---------------------- */
+a.BJinfoBox {
+    position: relative;
+    display: inline;
+}
+
+a.BJinfoBox:hover span {
+    visibility: visible;
+    bottom: 20px;
+    left: 40%;
+    margin-left: -76px;
+    z-index: 3;
+    opacity: .92;
+}
+
+[data-tooltip] {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+}
+
+[data-tooltip]::after,
+[data-tooltip]::before {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:hover::before {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .3s, visibility .3s;
+}
+
+a[data-tooltip]:hover {
+    text-decoration: none;
+}
+
+/* ---- §3.23 Slider BJQS e Carrossel -------------------------------- */
+.homesldframe {
+    width: clamp(112px, calc(22.1vw + 23.5px), 250px);
+    aspect-ratio: 5 / 7;
+    left: -12px;
+    top: -4px;
+    position: relative;
+    overflow: hidden;
+}
+
+@supports not (aspect-ratio: 1) {
+    .homesldframe {
+        height: calc((clamp(112px, calc(22.1vw + 23.5px), 250px)) * 7 / 5);
+    }
+}
+
+ul.bjqs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    display: none;
+}
+
+li.bjqs-slide {
+    position: absolute;
+    display: none;
+}
+
+ol.bjqs-markers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+ol.bjqs-markers.h-centered {
+    text-align: center;
+}
+
+ol.bjqs-markers li {
+    display: inline;
+}
+
+#container {
+    position: relative;
+    width: 263px;
+    padding-top: 10px;
+    padding-bottom: 0;
+}
+
+#banner-fade,
+#banner-slide {
+    margin-bottom: 40px;
+    margin-top: -12px;
+}
+
+/* ---- §3.26 Animações nos Botões (Lift + Press e Botões Destrutivos) ---- */
+input[value="Deletar"]:hover,
+input[value="Delete"]:hover,
+input[value="Remover"]:hover,
+input[value="Deletar"]:focus,
+input[value="Delete"]:focus,
+input[value="Remover"]:focus {
+    border-width: 1px;
+    border-style: solid;
+}
+
+/* Botão Deletar: vermelho no hover. */
+#submitBtn[value="Deletar"]:hover,
+input[value="Deletar"]:hover,
+button[value="Deletar"]:hover {
+    border-color: var(--post-del);
+    color: var(--post-del);
+}
+
+/* ---- §3.27 Acessibilidade: Respeita Redução de Movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---- §3.28 Alertas e Ajustes Finais ------------------------------- */
+.browse_rating {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 3px;
+}
+
+.field_div label:first-child {
+    width: max-content;
+    text-align: left;
+    margin-right: 10px;
+}
+
+/* ====================================================================
+ * §4  CONTROLE DO MENU FIXO (STICKY NAVIGATION)
+ *
+ * Ligado pela classe body.bj-sticky-menu (script bj-sticky-menu-toggle.js). Até 900px o menu rola normalmente.
+ * ==================================================================== */
+
+body.bj-sticky-menu #menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+}
+
+body.bj-sticky-menu #userinfo {
+    position: fixed;
+    top: 32px;
+    left: 0;
+    width: 100%;
+    z-index: 1999;
+}
+
+/* Barras fixas com efeito vidro (sem suporte a backdrop-filter, fica o fundo sólido). */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    body.bj-sticky-menu #menu {
+        background-color: var(--sticky-menu-bg);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    body.bj-sticky-menu #userinfo {
+        background-color: var(--sticky-userinfo-bg);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+}
+
+body.bj-sticky-menu {
+    padding-top: 60px;
+}
+
+/* Aviso do site logo abaixo das barras fixas e atrás delas (não bloqueia cliques no menu). */
+body.bj-sticky-menu #noteAlertMsg {
+    top: 60px;
+    z-index: 1500;
+}
+
+body.bj-sticky-menu #content {
+    top: 65px;
+}
+
+body.bj-sticky-menu .thin {
+    margin: 0 auto;
+    padding-top: 5px;
+}
+
+body.bj-sticky-menu #searchbars ul {
+    margin: 90px auto;
+    display: block;
+}
+
+body.bj-sticky-menu #searchbars {
+    pointer-events: none;
+}
+
+body.bj-sticky-menu #searchbars * {
+    pointer-events: auto;
+}
+
+/* Busca de Torrents fixa no topo, alinhada ao começo do conteúdo (1228px) em telas largas. */
+
+body.bj-sticky-menu #searchbar_torrents {
+    position: fixed;
+    top: 0;
+    left: max(16px, calc((100vw - var(--content-w)) / 2 + 16px));
+    right: auto;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    z-index: 2001;
+}
+
+body.bj-sticky-menu #searchbar_torrents .search_form {
+    display: inline-flex;
+}
+
+body.bj-sticky-menu #searchbar_torrents input#torrentssearch {
+    width: clamp(115px, calc(115px + (100vw - 1200px) * .044), 240px);
+    background: var(--sticky-search-bg);
+    color: var(--text-primary);
+    border: 1px solid var(--torrentssearch-border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: inherit;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgb(0 0 0 / .35);
+    outline: none;
+    transition: box-shadow .2s ease, border-color .2s ease, width .2s ease;
+}
+
+body.bj-sticky-menu #searchbar_torrents input#torrentssearch:focus {
+    border-color: var(--shadow);
+    box-shadow: 0 0 0 3px var(--shadow-strong);
+}
+
+@media (max-width: 900px) {
+    body.bj-sticky-menu {
+        padding-top: 0;
+    }
+
+    body.bj-sticky-menu #menu,
+    body.bj-sticky-menu #userinfo {
+        position: static;
+        top: auto;
+    }
+
+    body.bj-sticky-menu .thin {
+        margin: 0 auto;
+        padding-top: 0;
+    }
+
+    body.bj-sticky-menu #searchbars ul {
+        margin: 0 auto;
+    }
+
+    body.bj-sticky-menu #searchbars {
+        pointer-events: auto;
+    }
+
+    body.bj-sticky-menu #searchbar_torrents {
+        position: static;
+        top: auto;
+        left: auto;
+        height: auto;
+        display: inline;
+    }
+
+    body.bj-sticky-menu #searchbar_torrents input#torrentssearch {
+        width: auto;
+        background: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* ====================================================================
+ * §5  MEDIA QUERIES E RESPONSIVIDADE (MOBILE / TABLET / 4K)
+ * ==================================================================== */
+
+/* — Breakpoint: @media (width > 1920px) — Monitores Ultrawide e 1440p (2K) — */
+@media (min-width: 1920.02px) {
+    .thin {
+        max-width: 1400px;
+    }
+}
+
+/* — Breakpoint: @media (width >= 3840px) — Monitores 4K UHD — */
+@media (min-width: 3840px) {
+    .thin {
+        max-width: 1600px;
+    }
+}
+
+/* — Breakpoint: @media (width <= 1024px) — Notebooks compactos e tablets em modo paisagem — */
+@media (max-width: 1024px) {
+    body,
+    #menu,
+    #userinfo,
+    #searchbars,
+    #alerts {
+        min-width: 0;
+    }
+
+    body {
+        overflow-x: hidden;
+        overflow-x: clip;
+    }
+
+    .thin,
+    .widethin {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .two_columns,
+    .permissions {
+        width: 100%;
+    }
+
+    .permission_container {
+        float: none;
+        width: 100%;
+    }
+}
+
+/* — Breakpoint: @media (width <= 768px) — Tablets em modo retrato e telas intermediárias — */
+@media (max-width: 768px) {
+    .box,
+    .box2 {
+        font-size: 10.5px;
+    }
+
+    ul.bjqs-controls.v-centered li.bjqs-next a,
+    ul.bjqs-controls.v-centered li.bjqs-prev a {
+        min-width: 0;
+        font-size: 10px;
+        padding: 5px 6px;
+    }
+}
+
+/* — Breakpoint: @media (width <= 550px) — Smartphones grandes / telas menores que 550px — */
+@media (max-width: 550px) {
+    .main_column {
+        padding-right: 6px;
+    }
+}
+
+/* — Breakpoint: @media (width <= 420px) — Smartphones comuns (<= 420px) — */
+@media (max-width: 420px) {
+    ul.bjqs-controls.v-centered li.bjqs-next a,
+    ul.bjqs-controls.v-centered li.bjqs-prev a {
+        font-size: 9px;
+        padding: 4px 3px;
+        letter-spacing: 0;
+    }
+}
+
+/* — Breakpoint: @media (width <= 300px) — Dispositivos ultra-compactos (<= 300px) — */
+@media (max-width: 300px) {
+    .sidebar {
+        float: none;
+        width: 100%;
+        margin: 0 0 10px 0;
+    }
+
+    .main_column {
+        padding-right: 0;
+    }
+
+    div.sidebar #event_div {
+        margin-left: 0;
+    }
+
+    .homesldframe {
+        width: 250px;
+        margin: 0 auto;
+    }
+}
+
+/* ====================================================================
+ * §6  AJUSTES FINAIS DE LAYOUT E COMPATIBILIDADE MOBILE
+ * ==================================================================== */
+
+/* position: static não empilha um ul que ainda tem display: inline (mobile). */
+@media (max-width: 900px) {
+    #header {
+        height: auto;
+        padding-bottom: 10px;
+        background-size: contain;
+    }
+
+    #logo {
+        height: auto;
+    }
+
+    #logo a {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        aspect-ratio: 320 / 150;
+    }
+
+    @supports not (aspect-ratio: 1) {
+        #logo a {
+            height: calc((min(100vw, 320px)) * 150 / 320);
+        }
+    }
+
+    #userinfo_username,
+    #userinfo_major {
+        position: static;
+        width: 90%;
+        margin: 4px auto;
+        left: auto;
+        right: auto;
+    }
+
+    #userinfo {
+        position: static;
+        top: auto;
+    }
+
+    #menu {
+        position: static;
+        top: auto;
+        width: 100%;
+    }
+
+    #menudrop ul {
+        float: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #menudrop ul li {
+        float: none;
+        width: auto;
+    }
+
+    #menudrop ul ul {
+        position: static;
+    }
+
+    #menudrop ul ul ul,
+    #menudrop ul ul ul ul {
+        position: static;
+        left: auto;
+        top: auto;
+    }
+
+    #searchbars {
+        position: static;
+        top: auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #searchbars ul li {
+        display: inline-block;
+        margin: 2px;
+    }
+
+    #alerts {
+        position: static;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        min-width: 0;
+    }
+
+    #content {
+        top: 0;
+        width: 100%;
+        padding: 0 10px;
+        overflow-x: auto;
+    }
+
+    #footer {
+        margin-top: 20px;
+    }
+
+    #userinfo #userinfo_username,
+    #userinfo #userinfo_major {
+        display: block;
+    }
+
+    .alertbar {
+        max-width: 100%;
+    }
+
+    /* Janela estreita: tabelas largas rolam dentro do conteúdo e campos não passam da largura da tela. */
+    input,
+    select,
+    textarea,
+    .permission_head,
+    #container {
+        max-width: 100%;
+    }
+}
+
+/* O left global de ul ganha de right quando ambos têm largura fixa (desktop). */
+@media (min-width: 900.02px) {
+    #userinfo_major {
+        left: auto;
+    }
+}
+
+/* Ícones Font Awesome sobem e afundam como os botões (dentro de <button> só ganham brilho). */
+.fad,
+.fal,
+.far {
+    display: inline-block;
+    transition: transform .12s ease, filter .18s ease;
+}
+
+a:hover .fad,
+a:hover .fal,
+a:hover .far,
+.fad:hover,
+.fal:hover,
+.far:hover {
+    transform: translateY(-1px);
+}
+
+a:active .fad,
+a:active .fal,
+a:active .far,
+.fad:active,
+.fal:active,
+.far:active {
+    transform: translateY(1px);
+}
+
+button:hover .fad,
+button:hover .fal,
+button:hover .far,
+button:active .fad,
+button:active .fal,
+button:active .far {
+    transform: none;
+    filter: brightness(1.12);
+}
+
+/* ====================================================================
+ * §7  PERSONALIZAÇÕES E OVERRIDES DO TEMA (APLICADOS POR ÚLTIMO)
+ * ==================================================================== */
+
+/* ---- §7.1 Legibilidade e Contraste (correções da v2.2) ------------ */
+.r01,
+.r02 {
+    color: var(--ratio-01);
+}
+
+.r03 {
+    color: var(--ratio-03);
+}
+
+.r04 {
+    color: var(--ratio-04);
+}
+
+.r05 {
+    color: var(--ratio-05);
+}
+
+.r06 {
+    color: var(--ratio-06);
+}
+
+.r07 {
+    color: var(--ratio-07);
+}
+
+.r08 {
+    color: var(--ratio-08);
+}
+
+.r09 {
+    color: var(--ratio-09);
+}
+
+.r10 {
+    color: var(--ratio-10);
+}
+
+.r20,
+.r50,
+.r99 {
+    color: var(--ratio-20);
+}
+
+.tags a {
+    color: var(--tags-link-text);
+}
+
+tr.torrent .bookmark > a::before,
+tr.torrent .bookmark > a::after,
+.linkbox .brackets::after,
+.linkbox .brackets::before,
+.top10_quantity_links .brackets::after,
+.top10_quantity_links .brackets::before {
+    color: var(--bookmark-link-mark-text);
+}
+
+.small_upvote,
+.small_upvoted,
+.vote_album_up,
+.vote_artist_up,
+.vote_tag_up {
+    color: var(--vote-up);
+}
+
+.small_downvote,
+.small_downvoted,
+.vote_album_down,
+.vote_artist_down,
+.vote_tag_down {
+    color: var(--vote-down);
+}
+
+#userinfo {
+    color: var(--userinfo-text);
+}
+
+#userinfo_username,
+#userinfo_major {
+    color: var(--text-dim);
+}
+
+#searchbars input {
+    color: var(--text-search);
+}
+
+.head {
+    color: var(--head-text);
+}
+
+.tags a:hover {
+    color: var(--text-primary);
+}
+
+/* ---- §7.2 Imagens de Destaque: Zoom e Glow no Hover --------------- */
+.sidebar img,
+.featimg,
+.fancybox,
+.fancybox img,
+li.bjqs-slide img,
+#banner-fade img,
+#banner-slide img,
+.destitems,
+.destitems img,
+.groupbanner,
+.groupbanner img,
+ul.collage_images img {
+    /* Zoom curto (0,15s). Para zoom instantâneo: transition: box-shadow .3s ease; */
+    transition: transform .15s ease-out, box-shadow .3s ease;
+}
+
+/* Só Firefox: zoom instantâneo com camada própria, para não piscar pixels brancos. */
+@supports (-moz-appearance: none) {
+    .sidebar img,
+    .featimg,
+    .fancybox,
+    .fancybox img,
+    li.bjqs-slide img,
+    #banner-fade img,
+    #banner-slide img,
+    .destitems,
+    .destitems img,
+    .groupbanner,
+    .groupbanner img,
+    ul.collage_images img {
+        transition: box-shadow .3s ease;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+}
+
+.sidebar img:hover,
+ul.collage_images img:hover {
+    transform: scale(1.04);
+}
+
+.featimg:hover,
+.fancybox:hover,
+.fancybox img:hover,
+li.bjqs-slide img:hover,
+#banner-fade img:hover,
+#banner-slide img:hover {
+    transform: scale(1.04) !important;
+    box-shadow: 0 0 16px var(--featimg-hover-shadow) !important;
+}
+
+.destitems:hover,
+.destitems img:hover,
+.groupbanner:hover,
+.groupbanner img:hover {
+    transform: scale(1.04) !important;
+    box-shadow: 0 0 12px var(--destitems-hover-shadow) !important;
+}
+
+/* Avatares: sem animação e sem brilho. */
+.avatar,
+.avatar img,
+.double_avatar,
+.double_avatar img {
+    transition: none !important;
+}
+
+.avatar:hover,
+.avatar img:hover,
+.double_avatar:hover,
+.double_avatar img:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ====================================================================
+ * §8  TABELAS DA AJUDA E DAS REGRAS (SOMENTE AS TABELAS DE ÍNDICE)
+ *
+ * Tabelas de índice da Ajuda e das Regras. Cores: --idx-border e --idx-head-bg (§0).
+ * ==================================================================== */
+
+#content :is(.wiki_article table:not(:has(table)), .forum_post .body table:not(:has(table)), table:not(:has(table)):has(a[href$="action=article&id=4"]):has(a[href$="action=article&id=8"])) {
+    display: table !important;
+    width: -moz-fit-content !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    border-spacing: 0 !important;
+    border-collapse: collapse !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Células: borda e espaçamento (cores em --idx-border, §0) */
+#content :is(.wiki_article table:not(:has(table)), .forum_post .body table:not(:has(table)), table:not(:has(table)):has(a[href$="action=article&id=4"]):has(a[href$="action=article&id=8"])) :is(th, td) {
+    padding: 6px 13px !important;
+    border: 1px solid var(--idx-border) !important;
+    background-color: transparent;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+/* Só o cabeçalho (primeira linha) das tabelas com 2+ colunas (fundo em --idx-head-bg, §0) */
+#content :is(.wiki_article table:not(:has(table)), .forum_post .body table:not(:has(table)), table:not(:has(table)):has(a[href$="action=article&id=4"]):has(a[href$="action=article&id=8"])):has(td:nth-child(2)) > :is(thead, tbody:first-child) > tr:first-child:not(:has([style*="color"])) > :is(th, td) {
+    font-weight: 600;
+    background-color: var(--idx-head-bg);
+}
+
+/* Largura mínima só nas tabelas de índice da Ajuda e das Regras */
+@media (min-width: 1025px) {
+    #content :is(table:not(:has(table)):has(a[href$="action=article&id=9"]):has(a[href$="action=article&id=33"]), table:not(:has(table)):has(a[href$="action=article&id=4"]):has(a[href$="action=article&id=8"])) {
+        min-width: 90% !important;
+    }
+}
+
+/* ====================================================================
+ * §9  CAIXA DE CONEXÕES
+ *
+ * Caixa "Conexões" da página do filme. Cores só pelos tokens --conn-* (§0). Para desativar, apague esta seção.
+ * ==================================================================== */
+
+/* Links: cor do token e peso normal — o tema deixa todo "a" em negrito (Seção 2.2). */
+
+.box > .body > b + br + ul a {
+    color: var(--conn-link);
+    font-weight: normal;
+}
+
+/* Hover: cor de destaque do tema (token) + sublinhado. */
+
+.box > .body > b + br + ul a:hover {
+    color: var(--conn-link-hover);
+    text-decoration: underline;
+}
+
+/* Títulos "Continuação de" / "Versão de" da caixa Conexões. */
+
+.box > .body > b + br + ul b {
+    color: var(--conn-title);
+}
+
+.box > .body > b:has(+ br + ul) {
+    color: var(--conn-title);
+}
+
+/* ::marker pinta só a bolinha, sem mexer na cor do texto do item. */
+
+.box > .body > b + br + ul li::marker {
+    color: var(--conn-marker);
+}
+
+/* Listas aninhadas: bolinha cheia. Apague esta regra para voltar ao círculo vazado. */
+
+.box > .body > b + br + ul ul {
+    list-style-type: disc;
+}
+
+/* ====================================================================
+ * §10  ASSINATURA E ACABAMENTO DO TEMA (APLICADOS POR ÚLTIMO)
+ * ==================================================================== */
+
+/* ---- §10.1 Letreiro de neon (logo) -------------------------------- */
+
+/* Fonte VT323 do "SEMEANDO AMIZADES", embutida no próprio CSS: só as letras do subtítulo (menos de
+ * 1 KB), sem depender de internet nem de outro site, então nunca falha nem atrasa a página.
+ * Se mudar o texto do subtítulo (content do #logo::after), gere a fonte de novo com:
+ *   pyftsubset VT323-Regular.ttf --text="NOVO TEXTO" --flavor=woff2 --output-file=vt323.woff2
+ * e troque o texto depois de "base64," pelo arquivo convertido em base64. Letras que não estiverem
+ * na fonte aparecem na fonte reserva (--font-osd). */
+@font-face {
+    font-family: VT323;
+    font-display: block;
+    src: local("VT323"), url("data:font/woff2;base64,d09GMgABAAAAAAOcAA4AAAAADYgAAANLAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmAAZBEICpIwjmMBNgIkAxgLGAAEIAWCcAcgG7AKIK4C7JbmEEMR81o6XM8YHr2oh302Ggv792Px8N/a632z+wOzAWD9T4RNHHNb2RqB6CpdhSGyjVHdv19rDzyJb/qIneieugCpuZUgiS0Zjdx0CJb3dyFEEAQaY2gDHMjA1/8A9eETZ7GyYW1zefn/f2maeWlEczxiQa5v+rWUZqEA1/tTOudEMIDhUAUvu7Qie4bWcFVkE9WMLhW4/gCBDkASkiwEsgnI0Kre6oVJJdR1AALZEpJhymlT91LdOmBEy+Uy3sd7DdLLdAxgLfnLuATcABrtGNbjqYMK2OEVZoRjFVD2NKB9a7xPzcCMESQUGDAiMGDUNtBjxghmqOiYOHiEfy20tClbvObNi0UUqu8JUWsaVGAI6KB4SPEBUAJIkmiLF9fuL8hpcvndYzXDv/qJ7T6Wj+LBMLhZQISo0gwLRIbl2vtqSw36OSP6Na2oTiiYHOBz7oRxWpdCQ0AyB0erWQV39DZWLXJrDmLTPzEPxPC4OVPT3NFcH57xhZs+UIqL8a9o5k3zlhhD8s6bz9tiNQ9jq/tZmryNkWgA3K+6Gbfu/5qkKBU6LJlQctBp7uzdYSmwZZazuYwpwL0QEGGE0rIA1Hp7RG8BgaqyoNp7zstKe1mVHEDCaGDeCGsG9HzPW5CCoJW/x+jC+V+3hwtfqxcqTaB2yidug1Yq94hSpBSOQeUIJx8trSJE0AepfrFAm4tBBWRfH5n2UI3p13HXbKjAFXwSzjsCRZ+ElCdOwLtDkOCrFyHoApSDC/Z69A5Zg0JYUTjws5wGVO5A3osgxRRdTCCyND32zlx1fmZ8om5DYD1BisAJEWZLcEgRyFuAGQT8C3htYuW9k5iWvq0obuDTVf0ZPq/3939VTzyUPYFWCQTFDCDeExI3/He8FfE+mbNgk1VS8RSX0BAqP6DFR2hTTRRFR97pxUDZjvugt0N23066vLQLTQd2aQxhNdIfVsv//29FQ9O+tpKCoq5VOBY2NppVXkU5q/y8OHAcq5zaGspyMrpWqfR0FTW0dawiacrpymljKOqpqlJqKKloKGHIaKghm+675RTof5/ShmNgYWGR8LEIsJP06+j9eIg808+F5paqw7pV41MajG0EqB+3DIQD") format("woff2");
+}
+
+/* Letreiro em SVG (letras da Bjork), já com o brilho do neon dentro do desenho. Assim o navegador
+ * desenha o brilho uma vez só, em vez de recalcular a cada quadro da respiração.
+ * Para mudar as cores, edite o desenho (url do #logo::before):
+ *   letras   os fill='%23......' (primeiro BJ, depois SHARE)
+ *   brilho   os cinco feDropShadow, do mais junto das letras ao mais largo:
+ *            flood-color = cor (%23 no lugar de #); stdDeviation = tamanho; flood-opacity = força.
+ *            Os dois últimos são a névoa larga: flood-opacity menor = névoa mais discreta, 0 = sem névoa. */
+:root {
+    /* tamanho do letreiro */
+    --sign-size: clamp(118px, 5.5vw, 138px);
+
+    /* tamanho real das letras do letreiro (abaixo dos 900px de largura elas ficam menores) */
+    --sign-fs: var(--sign-size);
+
+    /* fonte do "SEMEANDO AMIZADES" (VT323, embutida acima) e as reservas */
+    --font-osd: VT323, ui-monospace, "Courier New", monospace;
+}
+
+#logo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-bottom: calc(20px * var(--letreiro));
+}
+
+#logo::before {
+    content: "";
+    display: block;
+    flex: none;
+
+    /* desenho de 5.435 x 0.929 vezes o tamanho do letreiro, mais 0.7 de folga em cada lado para o
+     * brilho; a margem negativa devolve esse espaço, então o letreiro ocupa o lugar de sempre */
+    width: calc(var(--sign-fs) * 6.835 * var(--letreiro));
+    height: calc(var(--sign-fs) * 2.329 * var(--letreiro));
+    margin: calc(var(--sign-fs) * -0.7 * var(--letreiro)) 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-828 -1393 6835 2329'%3E%3Cfilter id='g' x='-15%25' y='-80%25' width='130%25' height='260%25' color-interpolation-filters='sRGB'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='12' flood-color='%23fff'/%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='39' flood-color='%23ea14e6'/%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='94' flood-color='%23ea14e6' flood-opacity='.5'/%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='188' flood-color='%23ea14e6' flood-opacity='.081'/%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='352' flood-color='%23ea14e6' flood-opacity='.044'/%3E%3C/filter%3E%3Cg filter='url(%23g)'%3E%3Cpath fill='%23d010cc' d='M0 0 227 -271 -104 -669H46L304 -364L322 -384L135 -606H329L532 -364L394 -189H611L650 -231H484L565 -327H963L766 -83L753 -72L736 -54L717 -38L699 -27L681 -16L658 -7L633 0ZM960 -325ZM960 -325Z'/%3E%3Cpath transform='translate(-150 0)' fill='%23d010cc' d='M1076 -198H1266L1078 22L687 23L628 28L583 44L532 68L498 95L461 132L429 172L412 212H1185L1640 -325H1186ZM1610 -361 1630 -367 1653 -382 1671 -398 1690 -421 1699 -439H1466L1399 -360Z'/%3E%3Cpath transform='translate(-150 0)' fill='%235e0e55' d='M1933 -98 2320 -97 2291 -66 1913 -65 1872 -23 1869 -11 1878 -4 1893 0H2371L2392 -5L2411 -12L2434 -25L2447 -34L2457 -42L2470 -55L2483 -67L2494 -79L2566 -164H2182L2210 -198H2586L2630 -241L2633 -253L2623 -259L2609 -264H2130L2110 -258L2091 -252L2068 -239L2055 -230L2045 -222L2032 -209L2019 -196L2008 -185Z'/%3E%3Cpath transform='translate(-150 0)' fill='%235e0e55' d='M2620 0H2806L2963 -189H3023L2858 1H3123L3296 -210L3300 -231L3295 -246L3282 -259L3261 -264H3021L3050 -299L2888 -495H2729L2882 -313L2867 -296L2656 -546H2533L2804 -220Z'/%3E%3Cpath transform='translate(-150 0)' fill='%235e0e55' d='M3312 0ZM3312 0ZM3878 0H3693L3850 -187H3649L3621 -153H3768L3640 0H3314L3475 -200L3486 -209L3500 -224L3515 -237L3530 -246L3545 -256L3563 -262L3584 -268H4102Z'/%3E%3Cpath transform='translate(-150 0)' fill='%235e0e55' d='M4067 0 4257 -226 4289 -253 4309 -262 4331 -267H4709L4609 -146H4446L4484 -190H4421L4264 0Z'/%3E%3Cpath transform='translate(-150 0)' fill='%235e0e55' d='M5328 -100ZM5328 -100ZM4738 0 4723 -6 4707 -20 4703 -30 4705 -43 4875 -246 4892 -258 4912 -264 4934 -269H5414L5425 -264L5433 -257V-244L5431 -235L5427 -227L5418 -214L5409 -201L5401 -190L5326 -102H5004L5061 -169H5192L5221 -203H5043L4928 -67L5296 -68L5283 -56L5271 -44L5256 -31L5241 -22L5223 -12L5207 -6L5187 0Z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / 100% 100%;
+
+    /* começa no pico: parado ou com movimento reduzido, fica no brilho máximo */
+    animation: sign-glow calc(6s * var(--letreiro)) linear -3s infinite;
+    animation-play-state: var(--neon-pisca);
+
+    /* camada própria: o letreiro (com o brilho) é desenhado uma vez e a animação só muda a opacidade */
+    will-change: opacity;
+}
+
+#logo::after {
+    content: "SEMEANDO AMIZADES";
+
+    /* Subtítulo alinhado ao fim do "SHARE"; a altura acompanha --sign-fs. */
+    width: calc(var(--sign-fs) * 5.435 * var(--letreiro));
+    margin-top: calc(var(--letreiro) * (var(--sign-fs) * (-.236 + .12)));
+    text-align: right;
+    color: var(--neon-sub);
+    font-family: var(--font-osd);
+    font-size: calc(var(--sign-size) * .2 * var(--letreiro));
+    letter-spacing: .28em;
+    text-shadow: 0 0 6px rgb(var(--neon-sub-rgb) / calc(.8 * var(--neon-power))), 0 0 18px rgb(var(--neon-sub-rgb) / calc(.4 * var(--neon-power)));
+}
+
+/* Sem sublinhado no link do logo. */
+#logo,
+#logo:hover,
+#logo a:hover,
+a#logo:hover,
+#header > a,
+#header > a:hover {
+    text-decoration: none !important;
+}
+
+/* Respiração do neon (6s): só a opacidade muda, de 82% a 100%, em 45 degraus por metade do ciclo
+ * (15 atualizações por segundo). Como o brilho já vem pronto no desenho, cada atualização é barata.
+ * Passar de 45 não deixa mais suave: são os degraus que a tela consegue mostrar nessa faixa.
+ * Menos degraus = menos uso de GPU. --neon-pisca: paused deixa o neon parado. */
+@keyframes sign-glow {
+    0%, 100% {
+        opacity: .82;
+        animation-timing-function: steps(45, end);
+    }
+
+    50% {
+        opacity: 1;
+        animation-timing-function: steps(45, end);
+    }
+}
+
+@media (max-width: 900px) {
+    #logo {
+        --sign-fs: 64px;
+        padding: calc(10px + 4px * var(--letreiro)) 0;
+    }
+
+    #logo::after {
+        font-size: calc(16px * var(--letreiro));
+        letter-spacing: .2em;
+    }
+}
+
+/* Menu fixo (acima de 900px): o letreiro fica no meio da faixa entre as barras fixas e a busca. */
+@media (min-width: 900.02px) {
+    body.bj-sticky-menu #logo {
+        padding-top: calc(30px * var(--letreiro));
+        padding-bottom: 0;
+    }
+}
+
+/* Tela de toque com a página encolhida (o site não declara viewport): brilho do subtítulo mais curto e
+ * letra maior, para não borrar. */
+@media (hover: none) and (pointer: coarse) {
+    #logo::after {
+        color: var(--neon-sub-touch);
+        text-shadow: 0 0 2px rgb(var(--neon-sub-rgb) / calc(.9 * var(--neon-power))), 0 0 7px rgb(var(--neon-sub-rgb) / calc(.35 * var(--neon-power)));
+    }
+}
+
+@media (hover: none) and (pointer: coarse) and (min-width: 900.02px) {
+    #logo::after {
+        font-size: calc(27px * var(--letreiro));
+        letter-spacing: .22em;
+    }
+}
+
+/* ---- §10.2 Post do fórum: barra de ações minimalista -------------- */
+:root {
+    --post-fg: #6f1064;
+    --post-hi: #000;
+
+    /* cor do texto e dos colchetes da ação com o mouse em cima (a ação também ganha sublinhado fino) */
+    --post-link-hover: var(--post-accent);
+    --post-glow: none;
+    --post-accent: #bb10b8;
+    --post-del: #c8190f;
+    --post-shadow: rgb(0 0 0 / .16);
+    --post-tint: rgb(0 0 0 / .05);
+
+    /* quanto as ações ficam apagadas com o mouse fora do post (texto e colchetes) */
+    --post-idle: 94%;
+    --post-idle-br: 80%;
+}
+
+/* Cor do traço "-" entre as ações. */
+
+table.forum_post tr.colhead_dark > td > div:is(:first-child, [id^="bar"]) {
+    color: var(--post-fg);
+    font-size: 12px;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    table.forum_post tr.colhead_dark > td > div:is(:first-child, [id^="bar"]) {
+        color: color-mix(in srgb, var(--post-fg) 72%, transparent);
+    }
+}
+
+table.forum_post tr.colhead_dark > td > div:first-child > .time {
+    color: var(--post-fg);
+    font-size: 12px;
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    table.forum_post tr.colhead_dark > td > div:first-child > .time {
+        color: color-mix(in srgb, var(--post-fg) 95%, transparent);
+    }
+}
+
+table.forum_post tr.colhead_dark > td > div:first-child > strong {
+    font-size: 13px;
+}
+
+table.forum_post tr.colhead_dark a.brackets,
+table.forum_post tr.colhead_dark > td > div[id^="bar"] > a[href="#"] {
+    display: inline-block;
+
+    /* margem negativa: aproxima as ações do traço que fica entre elas */
+    margin: 0 -3px;
+    padding: 3px 5px;
+    border-radius: 7px;
+    color: var(--post-fg);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+}
+
+/* Colchetes "[ ]" redefinidos: sempre iguais e mais fracos que o texto. */
+
+table.forum_post tr.colhead_dark a.brackets::before {
+    content: "[";
+    color: var(--post-fg);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    table.forum_post tr.colhead_dark a.brackets::before {
+        color: color-mix(in srgb, var(--post-fg) 80%, transparent);
+    }
+}
+
+table.forum_post tr.colhead_dark a.brackets::after {
+    content: "]";
+    color: var(--post-fg);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    table.forum_post tr.colhead_dark a.brackets::after {
+        color: color-mix(in srgb, var(--post-fg) 80%, transparent);
+    }
+}
+
+table.forum_post tr.colhead_dark a.brackets::before,
+table.forum_post tr.colhead_dark a.brackets::after {
+    display: inline-block;
+}
+
+table.forum_post tr.colhead_dark a.brackets:hover,
+table.forum_post tr.colhead_dark > td > div[id^="bar"] > a[href="#"]:hover {
+    background: none;
+    color: var(--post-link-hover);
+    text-shadow: var(--post-glow);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+table.forum_post tr.colhead_dark a.brackets:hover::before,
+table.forum_post tr.colhead_dark a.brackets:hover::after {
+    color: var(--post-link-hover);
+}
+
+/* Ações do post: fracas com o mouse fora do post, acesas com o mouse nele (só em telas com mouse). */
+@media (hover: hover) {
+    table.forum_post:not(:hover) tr.colhead_dark a.brackets,
+    table.forum_post:not(:hover) tr.colhead_dark > td > div[id^="bar"] > a[href="#"] {
+        color: var(--post-fg);
+    }
+
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+        table.forum_post:not(:hover) tr.colhead_dark a.brackets,
+        table.forum_post:not(:hover) tr.colhead_dark > td > div[id^="bar"] > a[href="#"] {
+            color: color-mix(in srgb, var(--post-fg) var(--post-idle), transparent);
+        }
+    }
+
+    table.forum_post:not(:hover) tr.colhead_dark a.brackets::before,
+    table.forum_post:not(:hover) tr.colhead_dark a.brackets::after {
+        color: var(--post-fg);
+    }
+
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+        table.forum_post:not(:hover) tr.colhead_dark a.brackets::before,
+        table.forum_post:not(:hover) tr.colhead_dark a.brackets::after {
+            color: color-mix(in srgb, var(--post-fg) var(--post-idle-br), transparent);
+        }
+    }
+
+    table.forum_post:hover tr.colhead_dark a.brackets:not(:hover),
+    table.forum_post:hover tr.colhead_dark > td > div[id^="bar"] > a[href="#"]:not(:hover) {
+        color: var(--post-fg);
+        text-shadow: var(--post-glow);
+    }
+
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+        table.forum_post:hover tr.colhead_dark a.brackets:not(:hover),
+        table.forum_post:hover tr.colhead_dark > td > div[id^="bar"] > a[href="#"]:not(:hover) {
+            color: color-mix(in srgb, var(--post-fg) 60%, var(--post-hi));
+        }
+    }
+
+    table.forum_post:hover tr.colhead_dark a.brackets:not(:hover)::before,
+    table.forum_post:hover tr.colhead_dark a.brackets:not(:hover)::after {
+        color: var(--post-fg);
+    }
+
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+        table.forum_post:hover tr.colhead_dark a.brackets:not(:hover)::before,
+        table.forum_post:hover tr.colhead_dark a.brackets:not(:hover)::after {
+            color: color-mix(in srgb, var(--post-fg) 95%, transparent);
+        }
+    }
+}
+
+/* Gorjeta: a moeda (SVG do Font Awesome usado como fundo) vem logo depois do "[" em todo botão de
+ * gorjeta. A cor da moeda é o fill='%23...' dentro do SVG. */
+a.brackets[onclick*="gorjeta" i]::before,
+table.forum_post tr.colhead_dark a.brackets[onclick*="gorjeta" i]::before {
+    content: "[";
+    display: inline-block;
+    padding-right: 1.25em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23946400' d='M0 405.3V448c0 35.3 86 64 192 64s192-28.7 192-64v-42.7C342.7 434.4 267.2 448 192 448S41.3 434.4 0 405.3zM320 128c106 0 192-28.7 192-64S426 0 320 0 128 28.7 128 64s86 64 192 64zM0 300.4V352c0 35.3 86 64 192 64s192-28.7 192-64v-51.6c-41.3 34-116.9 51.6-192 51.6S41.3 334.4 0 300.4zm416 11c57.3-11.1 96-31.7 96-55.4v-42.7c-23.2 16.4-57.3 27.6-96 34.5v63.6zM192 160C86 160 0 195.8 0 240s86 80 192 80 192-35.8 192-80-86-80-192-80zm219.3 56.3c60-10.8 100.7-32 100.7-56.3v-42.7c-35.5 25.1-96.5 38.6-160.7 41.8 29.5 14.3 51.2 33.5 60 57.2z'/%3E%3C/svg%3E") no-repeat right .2em center / 1em 1em;
+}
+
+/* Gorjeta sem animação, mesmo que o site tente mexer nela. */
+a.brackets[onclick*="gorjeta" i],
+a.brackets[onclick*="gorjeta" i]::before,
+a.brackets[onclick*="gorjeta" i]::after {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+}
+
+@media (hover: hover) {
+    table.forum_post:not(:hover) tr.colhead_dark a.brackets[onclick*="gorjeta" i]::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23946400' fill-opacity='0.94' d='M0 405.3V448c0 35.3 86 64 192 64s192-28.7 192-64v-42.7C342.7 434.4 267.2 448 192 448S41.3 434.4 0 405.3zM320 128c106 0 192-28.7 192-64S426 0 320 0 128 28.7 128 64s86 64 192 64zM0 300.4V352c0 35.3 86 64 192 64s192-28.7 192-64v-51.6c-41.3 34-116.9 51.6-192 51.6S41.3 334.4 0 300.4zm416 11c57.3-11.1 96-31.7 96-55.4v-42.7c-23.2 16.4-57.3 27.6-96 34.5v63.6zM192 160C86 160 0 195.8 0 240s86 80 192 80 192-35.8 192-80-86-80-192-80zm219.3 56.3c60-10.8 100.7-32 100.7-56.3v-42.7c-35.5 25.1-96.5 38.6-160.7 41.8 29.5 14.3 51.2 33.5 60 57.2z'/%3E%3C/svg%3E");
+    }
+}
+
+table.forum_post tr.colhead_dark a.brackets:is([onclick*="Delete" i], [href*="delete" i]):hover {
+    color: var(--post-del);
+}
+
+/* Os colchetes do Excluir também ficam vermelhos (senão pegariam a cor dos outros links) */
+table.forum_post tr.colhead_dark a.brackets[onclick*="Delete" i]:hover::before,
+table.forum_post tr.colhead_dark a.brackets[onclick*="Delete" i]:hover::after,
+table.forum_post tr.colhead_dark a.brackets[href*="delete" i]:hover::before,
+table.forum_post tr.colhead_dark a.brackets[href*="delete" i]:hover::after {
+    color: var(--post-del);
+}
+
+/* Excluir, deletar e lixeira: vermelho no hover em todo o site. */
+a[href*="delete" i]:hover,
+a[href*="deletar" i]:hover,
+a[href*="excluir" i]:hover,
+a[onclick*="delete" i]:hover,
+a[onclick*="deletar" i]:hover,
+a[onclick*="excluir" i]:hover,
+a:hover [class*="fa-trash"],
+[class*="fa-trash"]:hover {
+    color: var(--post-del);
+}
+
+/* ---- §10.3 Post do fórum: espaço, destaque e leitura -------------- */
+table.forum_post {
+    margin: 15px 0;
+    box-shadow: 0 8px 20px var(--post-shadow);
+}
+
+table.forum_post.important_user tr.colhead_dark > td {
+    border-top: 2px solid var(--post-accent);
+    background-image: linear-gradient(var(--post-tint), var(--post-tint));
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    table.forum_post.important_user tr.colhead_dark > td {
+        border-top: 2px solid color-mix(in srgb, var(--post-accent) 55%, transparent);
+    }
+}
+
+table.forum_post td.body {
+    padding: 12px 16px;
+    line-height: 1.55;
+    vertical-align: top;
+}
+
+/* ====================================================================
+ * §11  MODERNIZAÇÃO (FORMULÁRIOS, ROLAGEM, TIPOGRAFIA, NAVEGAÇÃO, SISTEMA)
+ *
+ * Recursos modernos: navegador sem suporte ignora o bloco.
+ * ==================================================================== */
+
+/* ---- §11.1 Formulários: campo inválido e cor dos controles -------- */
+
+/* Caixas de seleção e botões de opção na cor do tema. */
+input {
+    accent-color: var(--neon);
+}
+
+:root {
+    --bj-invalid: #c62828;
+    --bj-invalid-glow: rgb(198 40 40 / .2);
+}
+
+:is(input, textarea, select):user-invalid {
+    border-color: var(--bj-invalid) !important;
+    box-shadow: 0 0 0 2px var(--bj-invalid-glow) !important;
+}
+
+/* ---- §11.2 Rolagem: listas internas e âncoras --------------------- */
+#chatoutput,
+.outback,
+.autocomplete-suggestions,
+.dropdown-menu,
+#menudrop ul ul ul ul {
+    overscroll-behavior: contain;
+}
+
+html {
+    scroll-padding-top: 72px;
+
+    /* reserva o espaço da barra de rolagem: a página não "pula" de lado entre páginas curtas e longas */
+    scrollbar-gutter: stable;
+}
+
+/* ---- §11.3 Tipografia: renderização, números e quebra de linha ---- */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#userinfo,
+table,
+.stat {
+    font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+.head strong {
+    text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+.pad {
+    text-wrap: pretty;
+}
+
+/* ---- §11.4 Navegação: transição suave entre páginas --------------- */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    #menu {
+        view-transition-name: bj-menu;
+    }
+
+    #userinfo {
+        view-transition-name: bj-userinfo;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: .18s;
+    }
+
+    ::view-transition-group(bj-menu),
+    ::view-transition-group(bj-userinfo) {
+        animation-duration: 0s;
+    }
+}
+
+/* ---- §11.5 Sistema: transparência reduzida e impressão ------------ */
+@media (prefers-reduced-transparency: reduce) {
+    body.bj-sticky-menu #menu {
+        background-color: var(--bg-overlay);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.bj-sticky-menu #userinfo {
+        background-color: var(--page-bg);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+@media print {
+    body {
+        background: var(--bg-base);
+        color: var(--text-primary);
+        min-width: 0;
+    }
+
+    #header,
+    #menu,
+    #userinfo,
+    #searchbars,
+    #alerts,
+    #noteAlertMsg,
+    #footer,
+    #irtopo,
+    #irfinal,
+    .curtain,
+    #chat_smilies {
+        display: none !important;
+    }
+
+    #content {
+        top: 0;
+    }
+
+    .box,
+    .box2,
+    table,
+    .head {
+        background: none;
+        box-shadow: none;
+        color: var(--text-primary);
+        border-color: #999;
+    }
+
+    a {
+        color: var(--text-primary);
+        text-decoration: underline;
+    }
+}
+
+/* ---- §11.6 Legibilidade: cores fixas dos avisos do site ----------- */
+.alertbar span[style*="color: red"] {
+    color: var(--alert-red) !important;
+}
+
+.alertbar a[style*="color"] {
+    color: var(--alert-link) !important;
+}
+
+/* ---- §11.7 Toque e teclado ---------------------------------------- */
+
+/* Tela de toque: o toque responde na hora, sem a espera do "toque duplo para ampliar". */
+@media (pointer: coarse) {
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    label,
+    summary {
+        touch-action: manipulation;
+    }
+}
+
+/* Foco visível só na navegação por teclado (Tab); o clique do mouse não mostra o contorno. */
+:is(a, button, select, summary, [tabindex], input[type="button"], input[type="submit"]):focus-visible {
+    outline: 2px solid var(--neon);
+    outline-offset: 2px;
+}

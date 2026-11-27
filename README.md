@@ -4,6 +4,23 @@ Repositório com arquivos CSS personalizados para uso em interfaces e temas visu
 
 Os arquivos disponíveis aqui são folhas de estilo organizadas para facilitar consulta e manutenção.
 
+## Versão 3.0 (27/11/2026)
+
+Nova geração dos temas, com a estrutura do BJ-Ember (seções §0–§12 documentadas no cabeçalho de cada arquivo). Publicada **ao lado** da versão 2.2, com o sufixo `-3.0`: as URLs antigas continuam funcionando. A §12 (destaque dos formatos) é usada pelo userscript local `bj-release-tags.js` v2.0, que não é publicado aqui.
+
+| Tema | Arquivo na Raiz (`main`) | URL GitHub Pages |
+| --- | --- | --- |
+| Black | [BJ-Black-3.0.css](BJ-Black-3.0.css) | `https://theme.bj-share.org/BJ-Black-3.0.css` |
+| Blue | [BJ-Blue-3.0.css](BJ-Blue-3.0.css) | `https://theme.bj-share.org/BJ-Blue-3.0.css` |
+| Clean | [BJ-Clean-3.0.css](BJ-Clean-3.0.css) | `https://theme.bj-share.org/BJ-Clean-3.0.css` |
+| Darkness | [BJ-Darkness-3.0.css](BJ-Darkness-3.0.css) | `https://theme.bj-share.org/BJ-Darkness-3.0.css` |
+| Ember | [BJ-Ember-3.0.css](BJ-Ember-3.0.css) | `https://theme.bj-share.org/BJ-Ember-3.0.css` |
+| Grey | [BJ-Grey-3.0.css](BJ-Grey-3.0.css) | `https://theme.bj-share.org/BJ-Grey-3.0.css` |
+| Midnight | [BJ-Midnight-3.0.css](BJ-Midnight-3.0.css) | `https://theme.bj-share.org/BJ-Midnight-3.0.css` |
+| NewBlack | [BJ-NewBlack-3.0.css](BJ-NewBlack-3.0.css) | `https://theme.bj-share.org/BJ-NewBlack-3.0.css` |
+| Pink | [BJ-Pink-3.0.css](BJ-Pink-3.0.css) | `https://theme.bj-share.org/BJ-Pink-3.0.css` |
+| Red | [BJ-Red-3.0.css](BJ-Red-3.0.css) | `https://theme.bj-share.org/BJ-Red-3.0.css` |
+
 ## Versão 2.2 (24/09/2026) — Barras de Realce Temáticas, Marcações e Profundidade Visual
 
 A **raiz da `main` contém a versão atual dos temas ativos**, servida diretamente via GitHub Pages em `https://theme.bj-share.org/<arquivo.css>`. Por exemplo: [BJ-Midnight.css](https://theme.bj-share.org/BJ-Midnight.css) ou [BJ-NewBlack.css](https://theme.bj-share.org/BJ-NewBlack.css). Cada folha CSS é totalmente independente, sem dependência de `@import` ou arquivos auxiliares.
