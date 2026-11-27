@@ -1,5 +1,6 @@
-__pycache__/
-.venv/
-validation/screenshots/
+# Userscripts locais: não são publicados
+userscripts/
+
+# Ferramentas locais
+.kilo/
 .local-backups/
-bj-release-tags*.js
