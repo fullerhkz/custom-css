@@ -445,22 +445,22 @@
  * ==================================================================== */
 
 :root {
-    --tag-dv-rgb: 232 188 76;             /* Dolby Vision, DV */
-    --tag-hdr-rgb: 240 150 84;            /* HDR10+, HDR10, HDR, HLG */
-    --tag-depth-rgb: 214 200 112;         /* 10-bit, SDR */
+    --tag-dv-rgb: 238 214 84;             /* Dolby Vision, DV */
+    --tag-hdr-rgb: 248 150 50;            /* HDR10+, HDR10, HDR, HLG */
+    --tag-depth-rgb: 196 200 150;         /* 10-bit, SDR */
     --tag-atmos-rgb: 104 200 244;         /* Dolby Atmos, DTS:X */
     --tag-lossless-rgb: 146 162 232;      /* TrueHD, DTS-HD, FLAC */
     --tag-audio-rgb: 168 176 188;         /* DD+, DDP, AC3, DTS, AAC, 5.1 */
     --tag-res-rgb: 242 112 106;           /* 4K, 8K, UHD */
     --tag-restaur-rgb: 246 156 140;       /* Restauração/Remasterização 4K */
-    --tag-lang-rgb: 194 152 228;          /* Dual Áudio */
-    --tag-dub-rgb: 194 152 228;           /* Dublado, Nacional, Dublagem extra */
-    --tag-leg-rgb: 194 152 228;           /* Legendado */
+    --tag-lang-rgb: 214 160 244;          /* Dual Áudio */
+    --tag-dub-rgb: 214 160 244;           /* Dublado, Nacional, Dublagem extra */
+    --tag-leg-rgb: 214 160 244;           /* Legendado */
     --tag-edit-rgb: 168 192 128;          /* Director's Cut, Extended, Uncut, Unrated */
     --tag-tela-rgb: 168 192 128;          /* IMAX, Open Matte, Ultrawide */
     --tag-3d-rgb: 233 144 162;            /* 3D Full SBS, 3D Anáglifo... */
     --tag-remux-rgb: 110 214 176;         /* Remux */
-    --tag-extra-rgb: 122 170 178;         /* Com extras, Somente extras, Comentários */
+    --tag-extra-rgb: 96 166 170;          /* Com extras, Somente extras, Comentários */
 }
 
 :root {
@@ -487,15 +487,15 @@ span.bj-tag:not(.bj-tag--base) {
 }
 
 .bj-tag--dv {
-    --tag-rgb: var(--tag-dv-rgb, 232 188 76);
+    --tag-rgb: var(--tag-dv-rgb, 238 214 84);
 }
 
 .bj-tag--hdr {
-    --tag-rgb: var(--tag-hdr-rgb, 240 150 84);
+    --tag-rgb: var(--tag-hdr-rgb, 248 150 50);
 }
 
 .bj-tag--depth {
-    --tag-rgb: var(--tag-depth-rgb, 214 200 112);
+    --tag-rgb: var(--tag-depth-rgb, 196 200 150);
 }
 
 .bj-tag--atmos {
@@ -519,15 +519,15 @@ span.bj-tag:not(.bj-tag--base) {
 }
 
 .bj-tag--lang {
-    --tag-rgb: var(--tag-lang-rgb, 194 152 228);
+    --tag-rgb: var(--tag-lang-rgb, 214 160 244);
 }
 
 .bj-tag--dub {
-    --tag-rgb: var(--tag-dub-rgb, 194 152 228);
+    --tag-rgb: var(--tag-dub-rgb, 214 160 244);
 }
 
 .bj-tag--leg {
-    --tag-rgb: var(--tag-leg-rgb, 194 152 228);
+    --tag-rgb: var(--tag-leg-rgb, 214 160 244);
 }
 
 .bj-tag--edit {
@@ -547,7 +547,7 @@ span.bj-tag:not(.bj-tag--base) {
 }
 
 .bj-tag--extra {
-    --tag-rgb: var(--tag-extra-rgb, 122 170 178);
+    --tag-rgb: var(--tag-extra-rgb, 96 166 170);
 }
 
 /* Pedidos: "Qualquer" (sem preferência) fica apagado e em itálico, para o que foi pedido aparecer. */
@@ -635,8 +635,8 @@ a.bj-tag-link:focus-visible {
  * de torrents (.group_info) e em toda linha de formato que o script marca com a classe bj-linha (página do torrent,
  * séries, coleções, "morrendo", pedidos); o selo INTERNAL não é mexido. */
 :root {
-    --tag-fonte-rgb: 216 188 136;         /* Amazon, Netflix, Crunchyroll, iTunes... */
-    --tag-grupo-rgb: 178 140 138;         /* Legends, Marotinhos... (grupo de release) */
+    --tag-fonte-rgb: 240 198 128;         /* Amazon, Netflix, Crunchyroll, iTunes... */
+    --tag-grupo-rgb: 122 140 192;         /* Legends, Marotinhos... (grupo de release) */
     --tag-free-rgb: 109 199 127;          /* selo Free */
 }
 
@@ -660,13 +660,13 @@ a.bj-linha:hover {
 
 .group_info .torrentinfo_release,
 .bj-linha .torrentinfo_release {
-    color: rgb(var(--tag-fonte-rgb, 216 188 136)) !important;
+    color: rgb(var(--tag-fonte-rgb, 240 198 128)) !important;
     font-weight: 600;
 }
 
 .group_info strong[style*="color:red" i],
 .bj-linha strong[style*="color:red" i] {
-    color: rgb(var(--tag-grupo-rgb, 178 140 138)) !important;
+    color: rgb(var(--tag-grupo-rgb, 122 140 192)) !important;
     font-weight: 600;
 }
 
@@ -786,6 +786,34 @@ span.bj-sep::before {
         tr:hover .group_info span.bj-tag--base,
         tr:hover .bj-linha span.bj-tag--base {
             color: color-mix(in srgb, var(--tag-realce-alvo, #fff) var(--tag-realce-texto, 26%), var(--tag-base-cor, #a8a2a3)) !important;
+        }
+    }
+}
+
+/* ---- Título da linha: nome, ano e diretor ----------------------------------------------------------------
+ * O nome (o link) fica um pouco mais apagado em repouso e volta à cor cheia dos links do tema quando o mouse está na linha.
+ * O "[ano] por fulano" fica no cinza discreto e ganha só o realce suave dos demais cinzas (--tag-realce-texto),
+ * para não tirar o foco do nome. Só em telas com mouse. Para o nome ficar sempre na cor cheia: --titulo-nome: 100%. */
+:root {
+    --titulo-cor: var(--text-strong);
+    --titulo-nome: 82%;                /* quanto da cor cheia o nome mantém em repouso */
+}
+
+.group_info > a,
+.group_info > strong > a {
+    transition: color .2s;
+}
+
+@media (hover: hover) {
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+        .group_info > a:not(:hover),
+        .group_info > strong > a:not(:hover) {
+            color: color-mix(in srgb, var(--titulo-cor) var(--titulo-nome, 82%), var(--tag-apagado-cor, #8a8d93));
+        }
+
+        tr:hover .group_info > a:not(:hover),
+        tr:hover .group_info > strong > a:not(:hover) {
+            color: var(--titulo-cor);
         }
     }
 }
